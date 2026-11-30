@@ -1,0 +1,21 @@
+# In-scope hosts - Timeweb (Standoff 365 Bug Bounty)
+# ВНИМАНИЕ: точный список in-scope хостов в описании программы НЕ приведён
+# (описание даёт только out-of-scope). Ниже — кандидаты, извлечённые из текста
+# программы (ссылки на сервисы) и подлежащие подтверждению у триажа/в правилах.
+# До подтверждения — пассивная разведка, без активного фаззинга.
+
+# --- кандидаты in-scope (подтвердить) ---
+timeweb.com
+www.timeweb.com
+timeweb.ru
+community.timeweb.com
+mail.timeweb.com
+
+# --- сервисы, прямо упомянутые в описании как объекты тестирования ---
+# https://timeweb.com/ru/partners/webmasters/   (Вебмастера)
+# https://timeweb.com/ru/community/             (Community)
+# https://mail.timeweb.com/login                (Mail)
+# https://timeweb.com/ru/docs/                  (документация, справочный материал)
+
+# --- тестовый внутренний эндпоинт, разрешённый программой для Blind SSRF ---
+# 192.168.4.72:8000   (единственный разрешённый приватный адрес, см. TESTING-POLICY.md)
