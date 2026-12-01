@@ -16,7 +16,7 @@
 | `BURP_PROXY` | `http://127.0.0.1:8080` |
 | `BB_HEADER` | `X-Bug-Bounty: Al_x_Pv` |
 | `RATE_LIMIT_RPS` | `2` |
-| `SSRF_TARGET` | `http://192.168.4.72:8000` (единственный разрешённый) |
+| `SSRF_TARGET` | `http://<SSRF_TARGET>` (единственный разрешённый) |
 
 ## Пример локального `.env`
 ```
@@ -29,7 +29,7 @@ TW_ACC2_COOKIE=<cookie2>
 BURP_PROXY=http://127.0.0.1:8080
 BB_HEADER=X-Bug-Bounty: Al_x_Pv
 RATE_LIMIT_RPS=2
-SSRF_TARGET=http://192.168.4.72:8000
+SSRF_TARGET=http://<SSRF_TARGET>
 ```
 
 ## Правила

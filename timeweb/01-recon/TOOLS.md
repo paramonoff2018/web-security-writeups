@@ -37,7 +37,7 @@ Get-Content subs.txt | ForEach-Object {
 Расширения — см. корневой `../../TOOLS.md` (Turbo Intruder, Logger++, Param Miner,
 HTTP Request Smuggler, JWT Editor, Hackvertor).
 **Нет Collaborator и встроенного сканера** — внешние callback'и и автоскан недоступны.
-Для SSRF использовать только разрешённый `192.168.4.72:8000`.
+Для SSRF использовать только разрешённый `<SSRF_TARGET>`.
 
 ## Обязательные флаги
 - `--proxy http://127.0.0.1:8080` — весь трафик в Burp

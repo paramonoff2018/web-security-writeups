@@ -1,7 +1,7 @@
 # 07-injection — Инъекции
 
 - `sqli/` — SQL-инъекции (**строго по политике**, см. `../_program/TESTING-POLICY.md`)
-- `ssrf/` — SSRF (только `192.168.4.72:8000`)
+- `ssrf/` — SSRF (только `<SSRF_TARGET>`)
 - `xxe/` — XML External Entity
 
 Все три — приоритетные серверные уязвимости программы.

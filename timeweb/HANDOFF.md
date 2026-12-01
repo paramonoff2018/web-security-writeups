@@ -26,7 +26,7 @@
 2. IDOR / BOLA в панели и API (10–75 тыс.)
 3. Broken access control между своими аккаунтами
 4. Race conditions с impact на биллинг/квоты
-5. SSRF (только `192.168.4.72:8000`), SQLi по политике, RCE, LFI
+5. SSRF (только `<SSRF_TARGET>`), SQLi по политике, RCE, LFI
 
 ## Что уже сделано
 - [x] Каркас `timeweb/` (структура по образцу PT AF Cloud)
@@ -43,5 +43,5 @@
 - Весь трафик через Burp `127.0.0.1:8080`
 - SQLi: только `SELECT database()/@@version/user()/system_user()/@@hostname` + схема
 - Чтение файлов: только `/etc/ufw/user6.rules`
-- SSRF: только `192.168.4.72:8000`
+- SSRF: только `<SSRF_TARGET>`
 - Креды — только в `.env`; не DELETE / массовые POST/PUT без подтверждения
