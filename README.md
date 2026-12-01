@@ -49,6 +49,8 @@ _Последнее решённое: XSS → Stored XSS в HTML-контекс�
 - xxe/ — XML External Entity Injection
 - real-world/ — разборы реальных bug bounty программ
 - templates/ — шаблон write-up'а
+- [TOOLS.md](./TOOLS.md) — шпаргалка по инструментам: OSINT/recon + Burp-расширения
+- _shared/ — общие шаблоны (отчёт, PoC, чек-лист)
 
 ## Disclaimer
 
