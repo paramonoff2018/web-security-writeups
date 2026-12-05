@@ -7,6 +7,14 @@
 # Сырьё и выжимки recon
 # (паттерн со слэшем якорится к этой папке — поэтому пути полные)
 raw_logs/
+
+# Экспорты Burp/Logger++ — большие, содержат рабочие JWT и cookie
+LoggerPlusPlus.json
+loggerpp*.json
+export.json
+
+# Временная папка сессии (промежуточные выгрузки команд)
+_session/_tmp/
 01-recon/raw/*
 !01-recon/raw/.gitkeep
 01-recon/filtered/*
