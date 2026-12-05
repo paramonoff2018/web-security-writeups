@@ -1,0 +1,26 @@
+# In-scope hosts — MyReviews (Standoff 365 Bug Bounty)
+# Источник: раздел 2 «Scope» описания программы.
+# Агент работает ТОЛЬКО с этими доменами.
+
+myreviews.ru
+myreviews.dev
+*.myreviews.dev
+
+# --- производные от scope (те же хосты, разные формы записи) ---
+www.myreviews.ru
+www.myreviews.dev
+api.myreviews.dev
+
+# --- API (документация: https://myreviews.ru/api-docs) ---
+# Base URL: https://myreviews.dev/v1
+# Авторизация: Authorization: Bearer <jwt>
+# Формат: JSON с wrapping в имя формы (Yii2), кроме плоских эндпоинтов
+#   (firm/add-service, review/delete-tag, plan/*, idea/create)
+
+# --- единственный разрешённый приватный адрес (проверка внутренней достижимости) ---
+# 192.168.4.72:8000   — см. _program/TESTING-POLICY.md, только для SSRF-проверок
+
+# ВАЖНО:
+# 1. Упоминание домена в коде, CSP, DNS, истории, сторонних интеграциях
+#    НЕ добавляет его в scope.
+# 2. Ресурсы вне этого списка — вне программы, даже если «наши» по смыслу.

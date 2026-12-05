@@ -1,0 +1,50 @@
+# Секреты и артефакты — не коммитить
+.env
+.env.*
+!.env.example
+!env-template.md
+
+# Сырьё и выжимки recon
+# (паттерн со слэшем якорится к этой папке — поэтому пути полные)
+raw_logs/
+01-recon/raw/*
+!01-recon/raw/.gitkeep
+01-recon/filtered/*
+!01-recon/filtered/.gitkeep
+!01-recon/filtered/README.md
+logs/*
+!logs/README.md
+burp/
+*.burp
+*.har
+*.log
+
+# Скрипты-артефакты проверок
+_check.py
+_tmp_scripts/
+
+# PoC и доказательства с реальными данными
+poc/
+_payloads/*
+!_payloads/.gitkeep
+_program/assets/*
+!_program/assets/.gitkeep
+14-reports/*/evidence/*
+!14-reports/*/evidence/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Локальные заметки с кредами
+_notes/local/
+scratch/
