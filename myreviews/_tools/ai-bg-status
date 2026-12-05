@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# ai-bg-status — статус фоновой задачи, запущенной через ai-bg.
+#
+# Использование:
+#   ai-bg-status [имя_задачи] [строк_хвоста]
+#   ai-bg-status                 # последняя задача, 40 строк
+set -u
+
+OUT_DIR="${AI_OUT:-$PWD/.ai-out}"
+
+TASK="${1:-}"
+if [ -z "$TASK" ]; then
+  LAST=$(ls -t "$OUT_DIR"/*.pid 2>/dev/null | head -1)
+  if [ -z "$LAST" ]; then echo "ai-bg-status: нет задач в $OUT_DIR"; exit 1; fi
+  TASK=$(basename "$LAST" .pid)
+fi
+
+LOG="$OUT_DIR/${TASK}.log"
+PIDF="$OUT_DIR/${TASK}.pid"
+DONEF="$OUT_DIR/${TASK}.done"
+
+PID=$(cat "$PIDF" 2>/dev/null || echo "")
+if [ -z "$PID" ]; then echo "ai-bg-status: задача '$TASK' не найдена"; exit 1; fi
+
+if kill -0 "$PID" 2>/dev/null; then
+  echo "STATUS: RUNNING (pid=$PID task=$TASK)"
+else
+  echo "STATUS: FINISHED (pid=$PID task=$TASK done_marker=$([ -f "$DONEF" ] && echo yes || echo no))"
+fi
+echo "--- tail $LOG ---"
+tail -n "${2:-40}" "$LOG" 2>/dev/null

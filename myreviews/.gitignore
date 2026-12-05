@@ -15,6 +15,9 @@ export.json
 
 # Временная папка сессии (промежуточные выгрузки команд)
 _session/_tmp/
+
+# Логи обёрток ai-run / ai-bg (рабочий вывод команд, может содержать секреты)
+.ai-out/
 01-recon/raw/*
 !01-recon/raw/.gitkeep
 01-recon/filtered/*
