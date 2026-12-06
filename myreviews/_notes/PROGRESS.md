@@ -6,8 +6,8 @@
 ## Статус
 - Программа: MyReviews (Craftum, Standoff 365), #2 / обновлённая
 - Хантер: Al_x_Pv (`X-Bug-Bounty: Al_x_Pv`)
-- Стадия: **Шаг 5.1 закрыт** — JWT / ATO / сброс пароля проверены, ATO **не подтверждён**
-- Авторизованных запросов к цели: ~150 (шаги 1–5.1), rate ≤ 2 RPS
+- Стадия: **Шаг 7 закрыт** — загрузка файлов разобрана, RCE/XSS **не подтверждён** (ATO на 5.1 тоже нет)
+- Авторизованных запросов к цели: ~195 (шаги 1–7), rate ≤ 2 RPS
 - Отчётов отправлено: 0
 - Дедлайн: аккаунт ~7 дней (старт 05.12.2026)
 
@@ -22,8 +22,42 @@
 | 5 | Mass assignment в `user/update` | **whitelist полей**, эскалации нет |
 | 5 | `forgot-password` enumeration 200 vs 404 | ⛔ **вне scope** (раздел 6) |
 | 5.1 | ATO через `token`+`password` в `forgot-password` | **шаг 2 недостижим**, ATO нет |
+| 7.1–7.2 | `user/update` `photo_upload`: механика + валидация типа | **data-URI в БД**, диска нет; MIME из клиента, но finfo-allowlist |
+| 7.3 | контекст рендеринга `image` на публичной карточке | **только `<img src>`**, навигационных синков 0 → XSS нет |
+| 7.4 | `review/create` `image[]`: хранилище + валидация | **файловая запись есть**; extension из имени, allowlist; **содержимое не проверяется** |
+| 7.5 | отдача файла `GET /v1/review/image` | 200 `attachment`, PHP-текст байт-в-байт; нет nosniff; вне webroot |
 
 ## Журнал
+
+### 06.12.2026 — Шаги 7.1–7.5: загрузка файлов — ЗАКРЫТ (кандидатов нет, 0 из 0)
+Полный протокол: `_session/STEP7-UPLOAD-RESULT.md`; журнал — `09-file-upload/README.md`.
+Скрипты: `_tools/{upload_mime_probe,upload_mime_matrix,render_recon,render_js_analyze,js_deep,js_sinks,review_upload_baseline,review_ext_probe,review_ext_matrix,review_content_check,review_image_fetch,review_image_serving,review_img_widget_analyze}.sh`
+
+**7.1 `user/update` `photo_upload`** → 200; `profile.image = data:image/png;base64,…`, байт-в-байт.
+**Файловой записи нет** — файл инлайнится в БД. Классическое «.php в webroot → RCE» здесь невозможно.
+
+**7.2 валидация типа** → SVG+`<script>` принят (200, `image/svg+xml`); PHP и PNG+PHP → 400 `message:"image/tiff"`.
+**MIME для `data:`-URI берётся из клиентского `Content-Type`** (SVG-со-скриптом сохранён как `image/png`),
+но есть отдельная finfo-проверка содержимого по картиночному allowlist.
+
+**7.3 контекст рендеринга** → бандл `/static/js/main.3e3265b5.js` использует `image` **только как `src` у `<img>`**
+(`{src:e.image}`, `{src:ne.image.content}`, `{src: middle_page_config.filterPage.logo.content}`).
+`href`/`window.open`/`location` с `image` — **0 вхождений** → навигационного синка нет.
+**Stored XSS через SVG не подтверждён.**
+
+**7.4 `review/create` `image[]`** → другое хранилище, **файловая запись есть** (`images:[{id,review_id,extension,type}]`).
+`extension` берётся из **имени файла клиента** (PNG как `x.jpg` → `extension:"jpg"`), проверяется по allowlist
+(`php`, `svg` → 400 «Значение «Extension» неверно»). **Содержимое не проверяется:** PHP-текст как `x.jpg` → **200**.
+
+**7.5 отдача файла** → публичный `GET /v1/review/image?id=<int>[&preview=1]` (найден в `/widget/dist/index.js`).
+`id=515315` (PHP-текст, ext=jpg) → **200**, `Content-Type: image/jpeg`, `Content-Disposition: attachment; filename="515315.jpg"`,
+26 б **байт-в-байт** `<?php echo "MR74E_PHP"; ?>`. `nosniff` нет, но `attachment` → инлайн-рендеринга нет.
+
+**Вердикт:** RCE/XSS-класс **не подтверждён**. Слабые места зафиксированы (нет валидации содержимого,
+MIME `data:`-URI из клиента, нет nosniff) — remediation в отчёте.
+**Не проверено:** физический путь хранилища отзывов (не раскрывается). Требует согласования.
+**Побочно:** в `profile.image` ACC1 остался тестовый 1×1 PNG (сбросить нельзя — `ProfileForm[image]` игнорируется);
+на фирме 96978 три технических отзыва `13388018/13388127/13388128` (hidden/spam, публично не видны).
 
 ### 06.12.2026 — Шаг 5.1: ATO через токен сброса пароля — ЗАКРЫТ (не подтверждён)
 Подробности: `_session/STEP5.1-RESULT.md`.
@@ -72,6 +106,9 @@
 4. Rate-limit: достигнут **429** на auth-запросах — выдерживать паузы.
 
 ## Следующий шаг
-Шаг 7: загрузка файлов → RCE / path traversal / stored XSS с impact.
-Порядок: `user/update` (`photo_upload`) → baseline → `review/create` (`image[]`, до 10).
-⚠️ 06.12.2026 канал терминала оборвался на шаге 7.1 — состояние в `_session/STEP7.1-STATUS.md`.
+Шаг 6 (понижён) — SSRF: `firm/iplocate-address?ip=`, `firm/add-service.url` (только `192.168.4.72:8000`,
+нужно защищённое последствие). Далее Шаг 8 — второй/третий уровни загрузки (`firm/create` логотип — тот же
+data-URI-механизм, что и профиль).
+
+**Открытый вопрос для согласования:** физический путь хранилища файлов отзыва (кандидат RCE только если
+webroot). Выходит за рамки «чтения `/etc/ufw/user6.rules`» — нужен письменный ответ.

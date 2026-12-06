@@ -6,12 +6,39 @@
 **Хантер:** Al_x_Pv · **Заголовок:** `X-Bug-Bounty: Al_x_Pv`
 **Прокси:** `http://127.0.0.1:8080` (Burp Community)
 **Окружение:** Kali VM, `~/pentest-ai/web-security-writeups/myreviews`, Python 3.14.8
-**Стадия:** Шаг 5.1 закрыт — `review/*` защищён; SQLi нет; mass assignment нет; **ATO не подтверждён** (шаг 2 сброса недостижим по дизайну)
+**Стадия:** Шаг 7 закрыт — загрузка файлов разобрана полностью; **RCE/XSS не подтверждён**
 **Отчётов:** 0 · **Аккаунты активны:** ACC1 `44021`, ACC2 `44088`
 **Дедлайн:** аккаунт ~7 дней
-**Следующий шаг:** Шаг 7 — загрузка файлов (`review/create`, до 10 файлов)
-**Статус канала:** ⚠️ терминал → workspace обрыв после 11:31; `_tools/upload_baseline.sh` запущен,
-результат не получен. Детали и план возобновления — `_session/STEP7.1-STATUS.md`.
+**Следующий шаг:** Шаг 6 — SSRF (`iplocate-address`, `add-service.url`, только `192.168.4.72:8000`)
+**Статус канала:** ✅ работает (вывод в чат не возвращается — пишем в файл, читаем инструментом)
+
+---
+
+## Шаг 7.1–7.5 — загрузка файлов: ЗАКРЫТ  [06.12.2026]
+
+Полный протокол — `_session/STEP7-UPLOAD-RESULT.md`; скрипты — `_tools/upload_mime_probe.sh`,
+`upload_mime_matrix.sh`, `render_*`, `js_deep.py`, `js_sinks.py`, `review_upload_baseline.sh`,
+`review_ext_probe.sh`, `review_ext_matrix.sh`, `review_content_check.sh`, `review_image_serving.sh`,
+`review_img_widget_analyze.sh`.
+
+| Подшаг | Факт |
+|---|---|
+| 7.1 `user/update` | 200; `profile.image = data:image/png;base64,…` байт-в-байт → **файл в БД, записи на диск нет** |
+| 7.2 тип | SVG+`<script>` → 200 (`image/svg+xml`); PHP и PNG+PHP → 400 `message:"image/tiff"` (finfo) |
+| 7.2b чей MIME | SVG-со-скриптом как `x.png` + `type=image/png` → 200, `data:image/png` → **MIME клиентский** |
+| 7.3 рендер | `{src:e.image}` / `{src:ne.image.content}` — только `<img src>`; `href`/`window.open` — **0** → XSS нет |
+| 7.4 `review/create` | 200 «Отзыв создан c 2 фото»; `images:[{id,extension}]` → **файловая запись есть** |
+| 7.4c/d | `x.php`, `x.svg` → **400** «Значение «Extension» неверно»; PNG как `x.jpg` → 200 `extension:"jpg"` |
+| 7.4e | **PHP-текст как `x.jpg` → 200** — содержимое не валидируется |
+| 7.5 отдача | `GET /v1/review/image?id=515315` (без авторизации) → 200, `image/jpeg`, `attachment`, 26 б **байт-в-байт**; `nosniff` нет |
+
+**Вердикт: кандидатов нет (0 из 0).** RCE невозможен (файлы вне webroot, отдача только через
+контроллер с `Content-Disposition: attachment`, расширение по allowlist). Stored XSS нет (рендер в `<img>`).
+**Слабые места (в отчёт как hardening):** содержимое файла не валидируется; MIME `data:`-URI из клиента;
+нет `X-Content-Type-Options: nosniff`.
+**Открыто (нужно согласование):** физический путь хранилища отзывов — не раскрывается ни API, ни бандлом.
+**Побочно:** `profile.image` ACC1 = тестовый 1×1 PNG (сброс невозможен); на 96978 три тех. отзыва
+`13388018/13388127/13388128` (hidden/spam).
 
 ---
 
