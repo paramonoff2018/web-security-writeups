@@ -85,8 +85,8 @@
 | 13 | POST | `/v1/firm/delete-service` | **JWT** | `id`(query, UUID), `service`(int) | **IDOR-write** |
 | 14 | GET | `/v1/review/index` | **JWT** | `ReviewSearch[firm_id]`, `[service]`, `[username]`, `[date_create]`, `sort`, `page`, `per-page` | **BOLA по firm_id**, SQLi в sort/filter |
 | 15 | POST | `/v1/review/create` | **публичный** | `firm_id`(query), `Review[message,rating,username]`, `image[]` до 10 | загрузка файлов, XSS, спам |
-| 16 | GET | `/v1/firm/tags` | **JWT** | `id` (UUID) | **BOLA по чужой фирме** |
-| 17 | POST | `/v1/review/create-tag` | **JWT** | `review_id`(query, int), `ReviewTag[content]` | **IDOR-write по чужому отзыву** |
+| 16 | GET | `/v1/firm/tags` | **JWT** | `id` (UUID) | **BOLA по чужой фирме** (проверено 07.12: `id` уважается, чужие теги не отдаются) |
+| 17 | POST | `/v1/review/create-tag` | **JWT** | `review_id`(query, int), `ReviewTag[noun]`/`ReviewTag[adj]` (body; **не** `content`) | **IDOR-write по чужому отзыву** (проверено 07.12: 403) |
 | 18 | POST | `/v1/review/delete-tag` | **JWT** | `tag_id` (int, плоский JSON) | **IDOR-delete** |
 | 19 | POST | `/v1/review/create-answer` | **JWT** | `review_id`(query,int), `complain`(query,0/1), `ReviewAnswer[message]` | **ответ/жалоба от имени чужой фирмы** |
 | 20 | GET | `/v1/review/generate-answer` | **JWT** | `review_id`(int), `complain`(0/1) | **AI: чужой контекст, инъекция** |
@@ -132,7 +132,11 @@ date_reg, telegram_chat_id}`. → `id` здесь int; `telegram_chat_id` — а
   `sort` с префиксами `+/-` (`+id`, `-date_create`) → кандидат на SQLi (ORDER BY).
 - `review/create` — **публичный**, `firm_id` в query, до 10 изображений `image[]`.
   → загрузка файлов, stored XSS в `message`/`username`, спам (запрещён).
-- `review/create-tag` — `review_id` (int) в query, `ReviewTag[content]` в body.
+- `review/create-tag` — `review_id` (int) в query, тело: **`ReviewTag[noun]` и/или `ReviewTag[adj]`**
+  (form/urlencoded). ⚠️ **`ReviewTag[content]` НЕ работает** — сервер его игнорирует и подставляет
+  заглушку `"#_"`. Проверено 07.12.2026 (JSON и form — одинаково). `content` — производное поле:
+  `#<adj>_<noun>`; `?name=` в query → 400 «Ошибка загрузки тега». Источник контракта —
+  `addTag()` в `/static/js/main.3e3265b5.js`. Ответ: `data{id, review_id, type, manual, content, adj, noun}`.
   → перебор int-ID **запрещён массово**; для PoC — только свой и «соседний свой».
 - `review/delete-tag` — `tag_id` (int), плоский JSON. «Автоматические теги удалить нельзя».
 - `review/create-answer` — `review_id` + `complain` (0=ответ, 1=жалоба) в query.
