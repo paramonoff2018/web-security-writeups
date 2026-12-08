@@ -1,4 +1,4 @@
-# СТАРТ НОВОЙ СЕССИИ — MyReviews (обновлено 08.12.2026, 16:25)
+# СТАРТ НОВОЙ СЕССИИ — MyReviews (обновлено 08.12.2026, 13:10)
 
 > Прочитай этот файл ПЕРВЫМ, затем `HANDOFF.md` → `_notes/PROGRESS.md` →
 > `_session/current_progress.md`. Здесь только срез состояния и следующее действие.
@@ -23,7 +23,37 @@ ACC2 `44088` / firm `97071`
 | 12.1–12.6 | утечки в публичном API виджетов, `tags`, XSS через тег | чисто |
 | 8 | логотип фирмы, `create-negative`, `parent_id`, `article` | чисто |
 | **13** | **AI `generate-answer` + `pin/hidden/spam-switch` + `set-status` + `download-csv`** | **чисто — см. ниже** |
-| **14** | **управление командой/ролями (`add-role`/`update-role`/`delete-role`)** | **чисто — см. ниже** |
+| 14 | управление командой/ролями (`add-role`/`update-role`/`delete-role`) | чисто |
+| **15** | **`firm/update`+`widgetConfigs`, `get-data-csv?ids[]`, `delete-config`, `add-clients`, `access?level=`** | **чисто — см. ниже** |
+
+## Шаг 15 закрыт (08.12.2026) — протокол `_session/STEP15-RESULT.md`
+
+**Гипотеза:** в шаге 8 проверялся только `Firm[parent_id]` — поле «рядом» с `name/address` в том же
+`firm/update`. Проверка стояла на конкретном поле, а не на всём наборе, а через тот же экшен идут
+`Firm[widgetConfigs][*][widget_config]` (JSON-блоб), `widget_places`, `middle_page_config`.
+
+| Проверка | Итог |
+|---|---|
+| своя фирма, `widgetConfigs[1][widget_config].siteLink=маркер` | **200**, эффект в `firm/view` **и** в публичном виджете (`id=22595`) |
+| откат исходным JSON | 200 → `siteLink=''`, `styles_len=1951`, `tags=[]` — байт-в-байт |
+| ACC1 → 97071 (int), по UUID, **новый** `configId=9`, `middle_page_config` | **403** все четыре ✅ |
+| ACC2 → 96978 (`widgetConfigs`, `widget_places`) | **403** оба ✅ |
+| `firm/get-data-csv?ids[]` чужой / смешанный | только шапка / **только своя строка** = поэлементный скоупинг ✅ |
+| `firm/delete-config?widgetId=999999` | своя → **500**, чужая (int и UUID) → **403** ✅ |
+| `firm/add-clients?phone[]=1` | своя → **200** (оба аккаунта), чужая → **403** ✅ |
+| `firm/access?level=` × 7 значений × обе стороны | `true` только на своей; `level` игнорируется ✅ |
+| `firm/start-service-answer-request` | 403 **и на своей** → гейт по тарифу → **не проверено** |
+
+**Методическая находка:** для `delete-config` и `add-clients` обычный контроль (свой → 200) требовал
+бы удалить единственный виджет / отправить сообщение клиенту. Применён **дифференциальный контроль**:
+невалидный параметр даёт 500/400 на своей фирме и **403** на чужой → ownership проверяется **раньше**
+валидации параметра. Ноль записей, ноль сообщений.
+
+⚠️ Побочный след: `phone[]=1` на своей фирме записал клиента `"1"` в **96978 и 97071**
+(read/delete-эндпоинта для клиентов в бандле нет — откат невозможен). Impact нет: чужая фирма → 403.
+
+**Состояние после:** 96978 → `widgetConfigs` ключ `['1']`, `widget_places=[6]`, `siteLink=''`,
+`styles_len=1951`; 97071 → `widgetConfigs: []`, `widget_places: []`, `name='AlxPv Test ACC2'`.
 
 ## Шаг 14 закрыт (08.12.2026) — протокол `_session/STEP14-RESULT.md`
 
@@ -99,13 +129,17 @@ BOLA («право проверили, владельца — нет»). В ша
 1. **Шаг 6** — SSRF `firm/iplocate-address?ip=192.168.4.72`, низкий приоритет,
    только с защищённым последствием (не blind-callback).
 2. **Ждём письмо команды** по webroot — единственный оставшийся путь к RCE-классу.
-3. **Непроверенные write-ветки** (средний приоритет, по одной со своим контролем и откатом):
-   - `firm/get-data-csv?from&to&service&ids[]` — **отдельная** ветка экспорта, не `review/download-csv`;
-     проверять скоупинг `ids[]` по фирме (CSV уже известен: `phone` там нет);
-   - `firm/update` + `widget_config` (JSON) + `widget_places[]` — второй канал записи помимо `parent_id`;
-   - `firm/delete-config?id=&widgetId=` — GET с побочным эффектом, удаление чужого виджета;
-   - `firm/add-clients?id=` (`phone[]`) — запись контактов в чужую фирму;
-   - `firm/access?id=&level=` — семантика `level=edit` на чужой фирме (расхождение модели доступа).
+3. ~~Непроверенные write-ветки `firm/*`~~ — **все пять закрыты шагом 15** (см. выше).
+4. **Что осталось неохваченным** (кандидаты на следующий шаг, ни один не проверялся):
+   - `review/add-mail-auth?id=&email=&name=` + `retry-mail?id=&email=` + `confirm-mail?id=&email=&token=`
+     — **GET-ветки с побочным эффектом**: привязка внешней почты к отзывам. Проверять только
+     на своей фирме/своём отзыве; чужой `id` → ждём 403.
+   - `review/add-auth?id=&type=&token=` — привязка авторизации площадки, тоже GET.
+   - `user/confirm-mail`, `user/verify-email`, `user/resend-email-confirm` — цепочка подтверждения
+     почты (возможен пропуск шага/подмена `id`).
+   - `idea/*` (создание/редактирование идей) — в шаге 8 смотрели только XSS, ownership не проверялся.
+   - `survey/responses`, `visit`, `log/add` (`LogCreateForm[widget_config_id]`) — запись логов
+     виджета без авторизации; смотреть только на подмену `firm_uuid`/`widget_config_id`.
 
 ## Технические заметки (не терять)
 

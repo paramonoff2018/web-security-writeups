@@ -8,7 +8,7 @@
 ## Текущий статус
 - Программа: MyReviews (Craftum, Standoff 365 Bug Bounty), #2 / обновлённая
 - Хантер: Al_x_Pv (`X-Bug-Bounty: Al_x_Pv`)
-- Стадия: **Шаги 7 (7.1–7.6), 8, 11, 12, 13 и 14 закрыты** — RCE/XSS не подтверждён нигде, путь хранилища
+- Стадия: **Шаги 7 (7.1–7.6), 8, 11, 12, 13, 14 и 15 закрыты** — RCE/XSS не подтверждён нигде, путь хранилища
   **не раскрыт** (5/5 GET → 404), виджеты по XSS **чистые**, публичный API виджетов **без утечек**
   (`tags` — публичная фича-фильтр, BOLA `firm/tags` нет). **Шаг 8:** логотип фирмы — data-URI в БД
   (файла нет), `create-negative` — тот же allowlist, `parent_id` защищён в update и create,
@@ -17,10 +17,15 @@
   `pin/hidden/spam-switch` и `set-status` → 403; `download-csv` по чужой фирме → 0 строк.
   **Шаг 14:** управление ролями — `update-role`/`delete-role` по своей записи 200, по моей из ACC2 → 403;
   `role_id=1` не назначается (`assignable:false`); `add-role` создаёт сироту `user_id:null` без эффекта
-  (не находка). Ответ команды 07.12.2026 — `_session/REQUEST-TO-PROGRAM.md`, протоколы шагов 13/14 —
-  `_session/STEP13-RESULT.md`, `_session/STEP14-RESULT.md`
+  (не находка). Ответ команды 07.12.2026 — `_session/REQUEST-TO-PROGRAM.md`, протоколы шагов 13/14/15 —
+  `_session/STEP13-RESULT.md`, `_session/STEP14-RESULT.md`, `_session/STEP15-RESULT.md`.
+  **Шаг 15:** write-каналы `firm/*` — `Firm[widgetConfigs][*][widget_config]` (своя → 200 + эффект в
+  кабинете и в публичном виджете, чужая int/UUID/новый configId → 403), `get-data-csv?ids[]` —
+  поэлементный скоупинг, `delete-config` и `add-clients` — 403 на чужой (дифференциальный контроль),
+  `access?level=` — `true` только на своей; `start-service-answer-request` — гейт по тарифу (не проверено)
 - ⛔ **Заблокировано до письменного ответа команды:** загрузка файлов / webroot, вариант B
-- **Свободно:** шаг 6 (SSRF, низкий приоритет) + 5 непроверенных write-веток `firm/*` (см. START-HERE)
+- **Свободно:** шаг 6 (SSRF, низкий приоритет) + GET-ветки `review/{add-mail-auth,retry-mail,
+  confirm-mail,add-auth}`, цепочка подтверждения почты, `idea/*` ownership, `log/add` без авторизации
 - Отчётов: 0 · Подтверждённых уязвимостей: **0**
 - Выдано аккаунтов: **2** (ACC1 `44021`, ACC2 `44088` — своя регистрация)
 - **Срок жизни аккаунта: ~7 дней** → работаем по дневному плану (см. ниже)
@@ -77,6 +82,11 @@
 - [x] Шаг 14: роли/команда — `update-role`/`delete-role` по чужой записи → **403** (контроль: своя → 200,
       повтор → 400 «не найдена»); `role_id=1` `assignable:false`; `add-role` создаёт сироту
       `user_id:null` без доступа (не находка) (`_session/STEP14-RESULT.md`)
+- [x] Шаг 15: `firm/*` — новый канал записи `Firm[widgetConfigs][*][widget_config]` **защищён**
+      (своя → 200 + эффект, откат байт-в-байт; чужая int/UUID/новый `configId`/`middle_page_config` → 403);
+      `get-data-csv?ids[]` — **поэлементный** скоупинг (смешанный массив → только своя строка);
+      `delete-config` — ownership раньше валидации; `add-clients` — симметричный контроль;
+      `access` — `level` игнорируется, `true` только на своей (`_session/STEP15-RESULT.md`)
 - [ ] Шаг 6: SSRF `firm/iplocate-address?ip=192.168.4.72` — низкий приоритет
 - [ ] `.env` заполняет пользователь (логин/пароль) — файл в `.gitignore`
 - [ ] Второй тестовый аккаунт (своя регистрация) для межаккаунтных проверок
