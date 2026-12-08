@@ -8,24 +8,31 @@
 ## Текущий статус
 - Программа: MyReviews (Craftum, Standoff 365 Bug Bounty), #2 / обновлённая
 - Хантер: Al_x_Pv (`X-Bug-Bounty: Al_x_Pv`)
-- Стадия: **Шаги 7 (7.1–7.6), 8, 11, 12, 13, 14 и 15 закрыты** — RCE/XSS не подтверждён нигде, путь хранилища
-  **не раскрыт** (5/5 GET → 404), виджеты по XSS **чистые**, публичный API виджетов **без утечек**
-  (`tags` — публичная фича-фильтр, BOLA `firm/tags` нет). **Шаг 8:** логотип фирмы — data-URI в БД
-  (файла нет), `create-negative` — тот же allowlist, `parent_id` защищён в update и create,
+- Стадия: **Шаги 7 (7.1–7.6), 8, 11, 12, 13, 14, 15, 16 и 17 закрыты** — RCE/XSS/BOLA не подтверждён нигде,
+  путь хранилища **не раскрыт** (5/5 GET → 404), виджеты по XSS **чистые**, публичный API виджетов
+  **без утечек** (`tags` — публичная фича-фильтр, BOLA `firm/tags` нет). **Шаг 8:** логотип фирмы —
+  data-URI в БД (файла нет), `create-negative` — тот же allowlist, `parent_id` защищён в update и create,
   XSS в идеях опровергнут статикой (DOMPurify 3.4.12). **Шаг 13:** AI `generate-answer` —
   контроль пройден (200 «Ответ сгенерирован»), чужое → 403; GET-переключатели
   `pin/hidden/spam-switch` и `set-status` → 403; `download-csv` по чужой фирме → 0 строк.
   **Шаг 14:** управление ролями — `update-role`/`delete-role` по своей записи 200, по моей из ACC2 → 403;
   `role_id=1` не назначается (`assignable:false`); `add-role` создаёт сироту `user_id:null` без эффекта
-  (не находка). Ответ команды 07.12.2026 — `_session/REQUEST-TO-PROGRAM.md`, протоколы шагов 13/14/15 —
-  `_session/STEP13-RESULT.md`, `_session/STEP14-RESULT.md`, `_session/STEP15-RESULT.md`.
-  **Шаг 15:** write-каналы `firm/*` — `Firm[widgetConfigs][*][widget_config]` (своя → 200 + эффект в
-  кабинете и в публичном виджете, чужая int/UUID/новый configId → 403), `get-data-csv?ids[]` —
+  (не находка). **Шаг 15:** write-каналы `firm/*` — `Firm[widgetConfigs][*][widget_config]` (своя → 200 +
+  эффект в кабинете и в публичном виджете, чужая int/UUID/новый configId → 403), `get-data-csv?ids[]` —
   поэлементный скоупинг, `delete-config` и `add-clients` — 403 на чужой (дифференциальный контроль),
-  `access?level=` — `true` только на своей; `start-service-answer-request` — гейт по тарифу (не проверено)
+  `access?level=` — `true` только на своей; `start-service-answer-request` — гейт по тарифу (не проверено).
+  **Шаг 16:** привязка почты к отзыву — `add-mail-auth`/`retry-mail`/`confirm-mail` **ownership НЕТ**
+  (на чужом отзыве доходит до валидации токена), `add-mail-auth` работает **без JWT**, но
+  **последствия нет**: подтверждение лишь публикует публичный отзыв, управления отзывом автору не даётся.
+  **Шаг 17:** `firm/update-answer-info?id=<firm_id>` — **ownership есть** (своя 200 + эффект в
+  `firm/view.answerInfo`, чужая 403 в обе стороны, диф. контроль своя 400 vs чужая 403, без JWT 401);
+  `firm/patterns` — публичный справочник, `firm/tags-summary` — нет id фирмы (BOLA нет).
+  Ответ команды 07.12.2026 — `_session/REQUEST-TO-PROGRAM.md`, протоколы шагов —
+  `_session/STEP13-RESULT.md`, `STEP14-RESULT.md`, `STEP15-RESULT.md`, `STEP16-RESULT.md`, `STEP17-RESULT.md`
 - ⛔ **Заблокировано до письменного ответа команды:** загрузка файлов / webroot, вариант B
-- **Свободно:** шаг 6 (SSRF, низкий приоритет) + GET-ветки `review/{add-mail-auth,retry-mail,
-  confirm-mail,add-auth}`, цепочка подтверждения почты, `idea/*` ownership, `log/add` без авторизации
+- **Свободно:** шаг 6 (SSRF `firm/iplocate-address`, `firm/suggest-address`) — низкий приоритет
+- **Требует решения человека (не делать самому):** `review/add-auth` (нужен реальный OAuth-токен
+  сторонней площадки), `sale/update` (биллинг вне scope), `add-role` по чужому email (согласование)
 - Отчётов: 0 · Подтверждённых уязвимостей: **0**
 - Выдано аккаунтов: **2** (ACC1 `44021`, ACC2 `44088` — своя регистрация)
 - **Срок жизни аккаунта: ~7 дней** → работаем по дневному плану (см. ниже)
@@ -87,9 +94,15 @@
       `get-data-csv?ids[]` — **поэлементный** скоупинг (смешанный массив → только своя строка);
       `delete-config` — ownership раньше валидации; `add-clients` — симметричный контроль;
       `access` — `level` игнорируется, `true` только на своей (`_session/STEP15-RESULT.md`)
-- [ ] Шаг 6: SSRF `firm/iplocate-address?ip=192.168.4.72` — низкий приоритет
+- [x] Шаг 16: привязка почты к отзыву (`add-mail-auth`/`retry-mail`/`confirm-mail`) — ownership **нет**
+      (на чужом отзыве → «неверный токен», а не «нет доступа»), `add-mail-auth` работает **без JWT**,
+      но последствия нет: подтверждение лишь публикует публичный отзыв, управления отзывом автору не даётся
+      (`_session/STEP16-RESULT.md`). `review/add-auth` — **не проверено** (нужен реальный OAuth-токен)
+- [x] Шаг 17: `firm/update-answer-info?id=<firm_id>` — **ownership есть** (своя 200 + эффект в
+      `firm/view.answerInfo`; чужая 403 в обе стороны; диф. контроль своя 400 vs чужая 403; без JWT 401);
+      `firm/patterns` — публичный справочник; `firm/tags-summary` — нет id фирмы (`_session/STEP17-RESULT.md`)
+- [ ] Шаг 6: SSRF `firm/iplocate-address?ip=192.168.4.72` (+ `firm/suggest-address`) — низкий приоритет
 - [ ] `.env` заполняет пользователь (логин/пароль) — файл в `.gitignore`
-- [ ] Второй тестовый аккаунт (своя регистрация) для межаккаунтных проверок
 - [ ] Письмо на `bugbounty@myreviews.ru`: email + ссылка на верифицированный профиль
       Standoff365 → доп. тестовое время тарифа (раздел 12)
 
