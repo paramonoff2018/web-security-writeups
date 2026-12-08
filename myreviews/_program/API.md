@@ -89,7 +89,10 @@
 | 17 | POST | `/v1/review/create-tag` | **JWT** | `review_id`(query, int), `ReviewTag[noun]`/`ReviewTag[adj]` (body; **не** `content`) | **IDOR-write по чужому отзыву** (проверено 07.12: 403) |
 | 18 | POST | `/v1/review/delete-tag` | **JWT** | `tag_id` (int, плоский JSON) | **IDOR-delete** |
 | 19 | POST | `/v1/review/create-answer` | **JWT** | `review_id`(query,int), `complain`(query,0/1), `ReviewAnswer[message]` | **ответ/жалоба от имени чужой фирмы** |
-| 20 | GET | `/v1/review/generate-answer` | **JWT** | `review_id`(int), `complain`(0/1) | **AI: чужой контекст, инъекция** |
+| 20 | GET | `/v1/review/generate-answer` | **JWT** | `review_id`(int) — UI шлёт **только** это; `complain` в доке SPA помечен обязательным, но не передаётся. **Работает только для жалоб (`rating=0`)** | **AI: чужой контекст** (проверено 08.12: своё 200, чужое 403) |
+| 20b | GET | `/v1/review/{pin,hidden,spam}-switch` | **JWT** | `id`(int, отзыв) — GET с побочным эффектом | **BOLA-write** (проверено 08.12: чужое → 403) |
+| 20c | GET | `/v1/review/set-status` | **JWT** | `id`(int), `status`(0..5) — статус жалобы | **BOLA-write** (проверено 08.12: чужое → 403) |
+| 20d | GET | `/v1/review/download-csv` | **JWT** | `ReviewSearch[firm_id]`, `servicesRaw`, `from`/`to`, `xls=1` | **read-BOLA** (проверено 08.12: чужая фирма → 0 строк) |
 | 21 | POST | `/v1/review/delete-answer` | **JWT** | `answer_id` (int, плоский JSON) | **IDOR-delete** |
 | 22 | — | `/v1/review/create-negative` | публичный | как `review/create` (+`?firm_id=`) | перехват негатива, загрузка |
 | 23 | — | `/v1/firm/access` | — | — | `false` = нет прав на кабинет (раздел 7) |
@@ -142,7 +145,10 @@ date_reg, telegram_chat_id}`. → `id` здесь int; `telegram_chat_id` — а
 - `review/create-answer` — `review_id` + `complain` (0=ответ, 1=жалоба) в query.
   → **действие от имени чужой организации** при отсутствии проверки владельца.
 - `review/generate-answer` — **GET** (побочный эффект генерации), `review_id` int.
-  → AI: чужой контекст, prompt injection, стоимость/квоты (квоты — вне scope).
+  → **Два разных отказа:** на чужом объекте `403 «У вас нет доступа»`, на своём отзыве
+  с `rating≠0` → `403 «Неверный статус ответа!»`. Второй — **бизнес-проверка**, не отказ в правах.
+  Успех: `{"status":200,"message":"Ответ сгенерирован","data":null}` — текст клиенту не возвращается.
+  ⛔ Квоты — вне scope.
 - `review/delete-answer` — `answer_id` (int), плоский JSON → IDOR-delete.
 
 ### 3.4 Справочник площадок (`GET /v1/firm/services`)

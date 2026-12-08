@@ -10,7 +10,12 @@
 | POST | `/v1/review/create-tag` | JWT | `review_id`(int, query), `ReviewTag[content]` |
 | POST | `/v1/review/delete-tag` | JWT | `tag_id` (int, плоский JSON) |
 | POST | `/v1/review/create-answer` | JWT | `review_id`(int, query), `complain`(0/1), `ReviewAnswer[message]` |
-| GET | `/v1/review/generate-answer` | JWT | `review_id`(int, query), `complain` |
+| GET | `/v1/review/generate-answer` | JWT | `review_id`(int, query) — `complain` UI **не шлёт**; работает только для жалоб (rating=0) |
+| GET | `/v1/review/pin-switch` | JWT | `id`(int) — GET с побочным эффектом, переключает `pinned` |
+| GET | `/v1/review/hidden-switch` | JWT | `id`(int) — переключает `hidden` (**влияет на публичность**) |
+| GET | `/v1/review/spam-switch` | JWT | `id`(int) — переключает `is_spam` |
+| GET | `/v1/review/set-status` | JWT | `id`(int), `status`(0..5) — статус жалобы |
+| GET | `/v1/review/download-csv` | JWT | `ReviewSearch[firm_id]`, `servicesRaw`, `from`/`to`, `xls=1` |
 | POST | `/v1/review/delete-answer` | JWT | `answer_id` (int, плоский JSON) |
 
 ## Векторы
@@ -62,6 +67,12 @@
 | 06.12 17:49 | `POST review/create-tag?review_id=13386108` | **свой** отзыв | ACC2 | **200**, `tag_id=47862903` | контроль пройден |
 | 06.12 17:49 | `GET review/generate-answer?review_id=13386107` | отзыв ACC1 | ACC2 | **403** | ✅ AI-ветка защищена |
 | 06.12 17:49 | `GET review/generate-answer?review_id=13386108` | свой отзыв | ACC2 | 403 «Неверный статус ответа!» | ⚠️ контроль не пройден → AI-тест неинформативен |
+| **08.12 16:17** | **`GET review/generate-answer`** | **своя ЖАЛОБА ACC1 `13395737` (rating=0)** | ACC1 | **200 «Ответ сгенерирован», `data:null`** | ✅ **контроль пройден — разгадка: генерация только для rating=0** |
+| **08.12 16:17** | **`GET review/generate-answer`** | **чужая жалоба** | ACC2 | **403 «нет доступа»** | ✅ ownership проверен |
+| **08.12 16:08** | **`GET review/pin-switch?id=13386107`** | свой / чужой | ACC1 / ACC2 | **200 (`pinned→True`) / 403** | ✅ BOLA нет |
+| **08.12 16:10** | **`GET review/spam-switch` / `hidden-switch`** | свой / чужой | ACC1 / ACC2 | **200 (флаг изменился) / 403** | ✅ BOLA нет, чужое состояние не изменилось |
+| **08.12 16:11** | **`GET review/set-status`** | своя / чужая жалоба | ACC1 / ACC2 | **200 (`0→1`) / 403** | ✅ BOLA нет |
+| **08.12 16:18** | **`GET review/download-csv?ReviewSearch[firm_id]=`** | своя / чужая фирма | ACC1 / ACC2 | **7 строк / 0 строк (только шапка)** | ✅ read-BOLA нет; `phone` в CSV нет |
 
 ### Вывод по Шагу 3 (`review/*`)
 
