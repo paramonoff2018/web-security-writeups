@@ -1,0 +1,16 @@
+=== FINAL STATE 2026-12-09T13:11:47-05:00 ===
+--- /home/kali/pentest-ai ---
+total 12
+drwxrwxr-x  3 kali kali 4096 Dec  9 13:01 .
+drwx------ 22 kali kali 4096 Dec  9 13:03 ..
+drwxrwxr-x 22 kali kali 4096 Dec  7 15:55 web-security-writeups
+
+--- repo size ---
+6.4M	/home/kali/pentest-ai/web-security-writeups
+--- myreviews size ---
+2.0M	/home/kali/pentest-ai/web-security-writeups/myreviews
+
+--- backup ---
+12M /home/kali/pentest-ai-BACKUP-20261209-1259.tar.gz
+--- git ---
+status=1 ahead=0
