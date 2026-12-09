@@ -43,3 +43,17 @@ web-security-writeups/
 setka-bb, standoff365, real-world; служебные папки) удалена, всё сведено в этот репозиторий.
 Полный бэкап: `/home/kali/pentest-ai-BACKUP-20261209-1259.tar.gz` (12 МБ, включает старый .git).
 Сырой лог Burp `LoggerPlusPlus.json` (295 МБ) удалён — не нужен для образца.
+
+## Терминал в этом окружении (важно — читать до команд)
+
+- **Вывод команд НЕ возвращается в чат** (VSCodium/Continue по SSH). Всегда: команда пишет
+  результат в файл → агент читает файл инструментом `read_file`. Пример:
+  `команда > _session/_tmp/out.txt 2>&1` затем читать `_session/_tmp/out.txt`.
+- Обёртки (таймаут + фон, чтобы не подвесить однопоточный шелл): `ai-run "<cmd>"` →
+  `./.ai-out/last.log`; `ai-bg "<cmd>" name` + `ai-bg-status name`. Канон: `myreviews/_tools/`,
+  установка глобально — `bash myreviews/_tools/ai-install-global.sh`.
+- **Шелл — zsh.** Unquoted `$VAR` НЕ делится на слова (в отличие от bash). Для циклов со
+  списком: `bash -c '...'` или массив/явные аргументы.
+- **`read_file` работает только внутри workspace.** Пути `../` и `/home/...` маппятся криво.
+  Нужен внешний файл → скопировать внутрь workspace и читать там.
+- Логи `.ai-out/` и `_session/_tmp/` — не коммитить (git-ignore уже настроен).
