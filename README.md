@@ -34,7 +34,8 @@ _Последнее решённое: XSS → Stored XSS в HTML-контекс�
 | Central University (Т-Банк) — архив | окт 2026 | 12 | 0 |
 | [MyReviews (Standoff365)](./myreviews/) — эталон | ноя–дек 2026 | 20+ шагов | 0 (API исчерпан) |
 | [Timeweb](./timeweb/) — архив | 2026 | — | — |
-| [Standoff Bootcamp](./bootcamp/) | 2026 | в работе | — |
+| Flowwow (Standoff365) — приостановлена вендором 09.12.2026 | дек 2026 | подготовка (VPN) | 0 — гейт недоступен, `git tag flowwow-archive-20261209` |
+| [Standoff Bootcamp](./bootcamp/) | 2026 | в работе | площадка временно недоступна |
 
 ## Структура
 
