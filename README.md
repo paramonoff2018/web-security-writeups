@@ -31,7 +31,10 @@ _Последнее решённое: XSS → Stored XSS в HTML-контекс�
 
 | Программа | Период | Векторов проверено | Найдено |
 |---|---|---|---|
-| [Central University (Т-Банк)](./real-world/central-university-2026/) | окт 2026 | 12 | 0 |
+| Central University (Т-Банк) — архив | окт 2026 | 12 | 0 |
+| [MyReviews (Standoff365)](./myreviews/) — эталон | ноя–дек 2026 | 20+ шагов | 0 (API исчерпан) |
+| [Timeweb](./timeweb/) — архив | 2026 | — | — |
+| [Standoff Bootcamp](./bootcamp/) | 2026 | в работе | — |
 
 ## Структура
 
@@ -47,7 +50,9 @@ _Последнее решённое: XSS → Stored XSS в HTML-контекс�
 - nosql-injection/ — NoSQL Injection (MongoDB)
 - race-conditions/ — Race Conditions (гонки состояний)
 - xxe/ — XML External Entity Injection
-- real-world/ — разборы реальных bug bounty программ
+- myreviews/ — эталонная структура bug bounty программы (Standoff365, закрыта)
+- timeweb/ — архив программы bug bounty
+- bootcamp/ — обучение Standoff365 Bootcamp
 - templates/ — шаблон write-up'а
 - [TOOLS.md](./TOOLS.md) — шпаргалка по инструментам: OSINT/recon + Burp-расширения
 - _shared/ — общие шаблоны (отчёт, PoC, чек-лист)

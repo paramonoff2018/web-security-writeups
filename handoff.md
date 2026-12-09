@@ -1,40 +1,45 @@
-# Handoff — Avito Bug Bounty (Bi.Zone)
+# Handoff — Web Security Writeups (точка входа)
 
-> Точка входа для агента в начале каждой сессии.
-> Читай этот файл ПЕРВЫМ, затем scope.txt, out_of_scope.txt,
-> последний отчёт в reports/ и audit_rules.md.
+> Единый репозиторий: обучение (PortSwigger) + разборы bug bounty.
+> Начало сессии: читать этот файл → нужную программу → её `_session/START-HERE.md`.
 
-## Текущий статус
-- Программа: Avito (Bi.Zone Bug Bounty)
-- Хантер: Al_x_Pv (заголовок `X-Bug-Bounty: Al_x_Pv`)
-- Стадия: RECON (пассивная разведка) — первый прогон
+## Структура репозитория
 
-## Скоуп (кратко)
-- critical: www.avito.ru, api.avito.ru, m.avito.ru, payments.avito.ru, mobile apps
-- high: *.hrbt.ru, *.hmsg.me, hrmka.ru, *.haraba.ru, *.maxposter.ru, *.hrmessenger.com, *.autoteka.ru, *.avito.ru
-- AI/LLM (приоритет): ассистенты «Ави»/«Ави Pro», HR Messenger, HRMOST, Автохаб, Haraba
+```
+web-security-writeups/
+├─ myreviews/           # ЭТАЛОН программы bug bounty (Standoff365 MYREVIEWS, закрыта 09.12.2026)
+│                       #   структура 01-recon..14-reports + _program/_notes/_session/_tools
+│                       #   стиль работы: шаг=протокол в _session/, журнал в _notes/PROGRESS.md
+├─ timeweb/             # программа bug bounty (архив)
+├─ bootcamp/            # Standoff365 Bootcamp (обучение)
+├─ <vector>/            # обучение PortSwigger: xss, sqli, csrf, access-control, authentication,
+│                       #   api-testing, web-llm-attacks, web-cache-deception, path-traversal,
+│                       #   nosql-injection, race-conditions, xxe
+├─ _shared/             # общие шаблоны: report.md, poc.md, checklist.md
+├─ templates/           # шаблон write-up
+├─ TOOLS.md             # шпаргалка по инструментам
+├─ ENVIRONMENT.md       # памятка по сетапу (Kali/Windows, терминал)
+└─ README.md            # обзор прогресса PortSwigger
+```
 
-## Приоритетные векторы (по интересам хантера)
-1. Race Conditions (купоны, лимиты, OAuth token store) — см. 01-recon/RACE-CONDITIONS.md
-2. IDOR / BOLA (user_id, item_id, chat_id)
-3. LLM injection (ассистенты «Ави»/«Ави Pro»)
-4. Privilege Escalation (mass assignment, JWT claims)
+## Активные задачи
+- **Bootcamp (Standoff365)** — набивка рейтинга. Площадка временно недоступна (правят), вернуться позже.
+- **Новая bug bounty программа** — выбрать программу → завести структуру по образцу `myreviews/` → работать.
 
-## Что уже сделано
-- [x] Каркас проекта (scope, rules, env, gitignore, filter_noise.py)
-- [ ] Пассивный enum поддоменов (subfinder) — ПЕРВЫЙ ШАГ
-- [ ] Резолвинг + tech-detect (httpx)
-- [ ] Well-known эндпоинты
-
-## Следующий шаг (для агента)
-1. subfinder -d avito.ru (и остальные корневые домены) с rate limit
-2. httpx -l subs.txt -title -tech-detect -status-code
-3. Сохранить сырьё в raw_logs/, выжимку в filtered/
-4. Обновить отчёт за сегодня в reports/
+## Как заводить новую программу (по эталону myreviews)
+1. Скопировать скелет структуры из `myreviews/` (01-recon..14-reports, _program, _notes, _session, _tools).
+2. Заполнить `scope.txt`, `out_of_scope.txt`, прочитать описание программы → `_program/`.
+3. `_session/START-HERE.md` — срез состояния и следующее действие.
+4. Каждый шаг → протокол в `_session/STEPn-*.md`, журнал в `_notes/PROGRESS.md`.
 
 ## Ограничения (напоминание)
-- Только домены из scope.txt
-- Rate limit ≤ 2 RPS
-- Весь трафик через Burp proxy 127.0.0.1:8080
-- Не DELETE / массовые POST без подтверждения
-- Креды/токены только из .env, не в отчёты
+- Только scope программы; rate ≤ 1–2 RPS; никакого DoS/брутфорса.
+- Заголовок `X-Bug-Bounty: Al_x_Pv` в каждом запросе к цели.
+- Креды/токены — только в `.env` (gitignore), не в отчёты.
+- Стоп сразу после подтверждения результата.
+
+## История очистки (09.12.2026)
+Старая структура `~/pentest-ai/*` (программы avito-bizone, bug-bounty-vk-max, pt-af-cloud-standoff,
+setka-bb, standoff365, real-world; служебные папки) удалена, всё сведено в этот репозиторий.
+Полный бэкап: `/home/kali/pentest-ai-BACKUP-20261209-1259.tar.gz` (12 МБ, включает старый .git).
+Сырой лог Burp `LoggerPlusPlus.json` (295 МБ) удалён — не нужен для образца.
