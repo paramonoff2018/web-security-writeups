@@ -7,6 +7,7 @@
 
 ```
 web-security-writeups/
+├─ flowwow/             # АКТИВНАЯ программа (Flowwow, Standoff365). См. её _session/START-HERE.md
 ├─ myreviews/           # ЭТАЛОН программы bug bounty (Standoff365 MYREVIEWS, закрыта 09.12.2026)
 │                       #   структура 01-recon..14-reports + _program/_notes/_session/_tools
 │                       #   стиль работы: шаг=протокол в _session/, журнал в _notes/PROGRESS.md
@@ -23,8 +24,10 @@ web-security-writeups/
 ```
 
 ## Активные задачи
-- **Bootcamp (Standoff365)** — набивка рейтинга. Площадка временно недоступна (правят), вернуться позже.
-- **Новая bug bounty программа** — выбрать программу → завести структуру по образцу `myreviews/` → работать.
+- **Flowwow (Standoff365)** — АКТИВНАЯ программа. Точка входа: `flowwow/_session/START-HERE.md`.
+  Стадия: Фаза 0 (подготовка — VPN, 2 аккаунта в Kali, 2 JSON по очереди). Скоуп: 8 веб-доменов.
+  **VPN обязателен, тестовый город Сусуман.**
+- **Bootcamp (Standoff365)** — набивка рейтинга. Площадка временно недоступна, вернуться позже.
 
 ## Как заводить новую программу (по эталону myreviews)
 1. Скопировать скелет структуры из `myreviews/` (01-recon..14-reports, _program, _notes, _session, _tools).
