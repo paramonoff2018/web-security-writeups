@@ -1,0 +1,13 @@
+# секреты и сырьё Flowwow — не в git
+.env
+*.ovpn
+*.log
+01-recon/raw/
+01-recon/filtered/
+logs/
+loggerpp*.json
+LoggerPlusPlus.json
+_session/_tmp/
+_report_draft/
+evidence/
+poc/

@@ -1,0 +1,26 @@
+# In-scope hosts — Flowwow (Standoff 365 Bug Bounty)
+# Источник: описание программы (раздел "СКОУП").
+# Агент работает ТОЛЬКО с этими веб-хостами. Мобильные приложения — вручную, не агентом.
+
+# --- основной домен ---
+flowwow.com
+www.flowwow.com
+
+# --- API / микросервисы (домены третьего уровня из scope) ---
+apis.flowwow.com
+api2.flowwow.com
+api-shop.flowwow.com
+api-email.flowwow.com
+envio.flowwow.com
+clientweb.flowwow.com
+chats.flowwow.com
+
+# --- мобильные приложения (вне автоматизации; только для справки) ---
+# iOS: Flowwow, Hoog (ERP), Hoog seller
+# Android: com.flowwow, com.fwapp (Seller), com.hoog.prod, com.fwdelivery (курьер)
+# Агент мобилки НЕ тестирует (нет эмулятора в CI-цикле) — только веб.
+
+# --- обязательные технические условия программы ---
+# 1) Весь трафик к цели — ЧЕРЕЗ VPN (общий конфиг flowwow.ovpn, remote 185.71.55.202:443)
+#    Без VPN трафик может быть классифицирован как вредоносный.
+# 2) Тестовый город при аудите — СУСУМАН.
