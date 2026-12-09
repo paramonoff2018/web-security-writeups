@@ -1,5 +1,16 @@
 # CURRENT PROGRESS — MyReviews (Standoff 365)
 
+## ⚡ СЕССИЯ 09.12.2026 — Шаг 21 закрыт (инвентарь + subdomain-enum). Ответа команды нет и не будет.
+- Токены живы: ACC1 `44021`, ACC2 `44088` (200).
+- Subdomain-enum: новой достижимой поверхности **0** (`metabase.myreviews.dev` — TCP timeout). См. `01-recon/SUBDOMAINS.md`.
+- Полный инвентарь 71 экшена из бандла → `_session/STEP21-INVENTORY.md`: свободных in-scope эндпоинтов без
+  письменного разрешения и с impact **не осталось**. Блокировано: `verify-email`/`resend-email-confirm` (реальный токен),
+  webroot/Variant B (запрещён). Вне scope: `plan/*`, `sale/update`, `UserFirm[inn/kpp/ogrn]`.
+- **Направление API исчерпано на отрицательном результате.** Дальше — только ручная бизнес-логика пользователем (Burp).
+
+---
+
+
 > Актуальное состояние. Перезаписывать после каждого шага.
 > **Продолжение работы:** «Прочитай `_session/current_progress.md` и продолжи».
 

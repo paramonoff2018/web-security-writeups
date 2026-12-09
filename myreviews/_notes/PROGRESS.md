@@ -3,6 +3,19 @@
 > Внешняя память. Обновлять **после каждого шага**. Не дублировать проверки.
 > Формат: дата → актив → что проверяли → чем → результат → вердикт.
 
+### 2026-12-09 — Шаг 21 (инвентарь эндпоинтов из бандла, статика) + пассивный subdomain-enum: ЗАКРЫТ
+Протокол: `_session/STEP21-INVENTORY.md` · логи: `_session/_tmp/{ct2,recon2,hostfix,metabase_probe,vhost,bundle_paths,bundle_paths2,bundle_ctx,auth_hdr}.txt`
+- **Subdomain-enum (`*.myreviews.dev`/`.ru`, CertSpotter; crt.sh отдавал 502):** новая достижимая поверхность = 0.
+  `metabase.myreviews.dev` → 83.147.244.207, :80/:443 **TCP timeout** (внутр./фильтр, скан запрещён);
+  `feed.myreviews.ru`/`www.feed` → алиасы myreviews.ru; `comments.myreviews.ru`/`api.myreviews.dev` — не резолвятся.
+  Записано в `01-recon/SUBDOMAINS.md`.
+- **Полный инвентарь API из бандла** (`main.3e3265b5.js`, sha256 `40540057…c6879`): 71 экшен, совпадает с шагом 1.
+  Классифицированы ВСЕ: проверено (20 шагов) / вне scope (биллинг plan/*, sale/update, UserFirm[инн/огрн]) /
+  заблокировано (verify-email/resend-email-confirm — реальный токен) / публично без impact (qr, suggest-party,
+  public/surveys, visit, connect-telegram).
+- **Вывод:** свободных in-scope эндпоинтов, тестируемых без письменного разрешения и с ожидаемым impact, **не осталось**.
+- Токены живы (ACC1 44021 / ACC2 44088 → 200).
+
 ## Статус
 - Программа: MyReviews (Craftum, Standoff 365), #2 / обновлённая
 - Хантер: Al_x_Pv (`X-Bug-Bounty: Al_x_Pv`)
