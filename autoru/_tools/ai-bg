@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# ai-bg — фоновая обёртка для долгих задач (парсинг больших файлов, сканы).
+#
+# Зачем: в remote-окружении шелл блокируется на всё время работы команды.
+# setsid+nohup отвязывает процесс, шелл освобождается сразу.
+#
+# Использование:
+#   ai-bg "команда" [имя_задачи]
+#   ai-bg-status [имя_задачи]      # статус + хвост лога
+#
+# Переменные:
+#   AI_OUT — каталог логов (по умолчанию ./.ai-out)
+set -u
+
+OUT_DIR="${AI_OUT:-$PWD/.ai-out}"
+mkdir -p "$OUT_DIR" 2>/dev/null || OUT_DIR="$PWD"
+
+CMD="${1:-}"
+TASK="${2:-job}"
+if [ -z "$CMD" ]; then echo "usage: ai-bg \"cmd\" [task]"; exit 2; fi
+
+LOG="$OUT_DIR/${TASK}.log"
+PIDF="$OUT_DIR/${TASK}.pid"
+DONEF="$OUT_DIR/${TASK}.done"
+rm -f "$DONEF"
+
+{
+  echo "### ai-bg $(date -Is)"
+  echo "### cwd: $PWD"
+  echo "### cmd: $CMD"
+  echo "### --- output ---"
+} > "$LOG"
+
+setsid nohup bash -c "$CMD" >> "$LOG" 2>&1 < /dev/null &
+PID=$!
+echo "$PID" > "$PIDF"
+
+# сторож пишет маркер завершения, не блокируя вызывающий шелл
+setsid nohup bash -c "while kill -0 $PID 2>/dev/null; do sleep 2; done; echo \"### done task=$TASK at \$(date -Is)\" >> '$LOG'; touch '$DONEF'" \
+  >> "$LOG" 2>&1 < /dev/null &
+
+echo "ai-bg: started pid=$PID task=$TASK log=$LOG"
+exit 0

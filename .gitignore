@@ -29,3 +29,18 @@ Thumbs.db
 # Local
 local/
 scratch/
+
+# --- autoru: сохранить структуру (папки, .gitkeep, README), содержимое выгрузок — нет ---
+!autoru/logs/
+!autoru/logs/seller/
+!autoru/logs/buyer/
+autoru/logs/seller/*
+autoru/logs/buyer/*
+!autoru/logs/seller/.gitkeep
+!autoru/logs/buyer/.gitkeep
+autoru/01-recon/raw/*
+!autoru/01-recon/raw/.gitkeep
+!autoru/01-recon/filtered/
+!autoru/01-recon/filtered/*
+!autoru/01-recon/filtered/.gitkeep
+!autoru/01-recon/filtered/README.md

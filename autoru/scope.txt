@@ -1,0 +1,42 @@
+# In-scope hosts — Авто.ру (Т-Банк, Standoff 365 Bug Bounty)
+# Источник: раздел «Область действия» описания программы.
+# Агент работает ТОЛЬКО с этими хостами и их поддоменами.
+
+# --- Авто.ру ---
+auto.ru
+*.auto.ru
+apiauto.ru
+*.apiauto.ru
+avto.ru
+*.avto.ru
+business.auto.ru
+
+# --- Кредитный контур (e-credit) ---
+e-credit.one
+*.e-credit.one
+ecredit.one
+*.ecredit.one
+ecredit.dev
+*.ecredit.dev
+
+# --- Банк Авто (bankbus) ---
+bankbus.ru
+api.bankbus.ru
+api-int.bankbus.ru
+apiold-int.bankbus.ru
+bde.bankbus.ru
+mbb.bankbus.ru
+
+# --- Публичные супердомены (те же хосты, разные формы записи) ---
+www.auto.ru
+www.avto.ru
+
+# ВАЖНО:
+# 1. Упоминание домена в коде, CSP, DNS, истории, сторонних интеграциях
+#    НЕ добавляет его в scope.
+# 2. Ресурсы вне этого списка — вне программы, даже если «наши» по смыслу
+#    (например, партнёрские площадки, платёжные шлюзы, CDN, аналитика).
+# 3. `*.auto.ru` и `*.ecredit.*` — поддомены НУЖНО перечислять и проверять
+#    отдельно (см. 01-recon/SUBDOMAINS.md). Стартовый список — см. 01-recon/TARGETS.md.
+# 4. Разрешён ли `api.auto.ru`, `prod.auto.ru`, `back.auto.ru` и пр. — уточнять
+#    по факту попадания под маску `*.auto.ru` (это in-scope по маске).

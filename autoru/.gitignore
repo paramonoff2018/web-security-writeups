@@ -1,0 +1,74 @@
+# Секреты и артефакты — не коммитить
+.env
+.env.*
+!.env.example
+!env-template.md
+
+# Сырьё и выжимки recon — не коммить содержимое, но сохранить структуру:
+#   папки (raw/, filtered/), их .gitkeep и README отслеживаются.
+raw_logs/*
+!raw_logs/.gitkeep
+!raw_logs/README.md
+
+# Экспорты Burp/Logger++ — большие, содержат рабочие cookie/JWT/сессии.
+# Два места под выгрузки — по аккаунтам (см. logs/README.md):
+#   logs/seller/  — аккаунт #1 (продавец)
+#   logs/buyer/   — аккаунт #2 (покупатель)
+# Содержимое не коммитим; .gitkeep и README — да.
+logs/seller/*
+logs/buyer/*
+!logs/seller/.gitkeep
+!logs/buyer/.gitkeep
+!logs/README.md
+loggerpp*.json
+LoggerPlusPlus.json
+export.json
+
+# Временные выгрузки команд
+_session/_tmp/
+
+# Логи обёрток ai-run / ai-bg (рабочий вывод, может содержать секреты)
+.ai-out/
+
+# 01-recon: сохранить структуру, содержимое raw/ и filtered/ не коммитить
+01-recon/raw/*
+!01-recon/raw/.gitkeep
+01-recon/filtered/*
+!01-recon/filtered/.gitkeep
+!01-recon/filtered/README.md
+
+# Burp/misc
+burp/
+*.burp
+*.har
+*.log
+
+# Скрипты-артефакты проверок
+_check.py
+_tmp_scripts/
+
+# PoC и доказательства с реальными данными
+poc/
+_payloads/*
+!_payloads/.gitkeep
+evidence/*
+!evidence/.gitkeep
+14-reports/*/evidence/*
+!14-reports/*/evidence/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Локальные заметки с кредами
+_notes/local/
+scratch/
