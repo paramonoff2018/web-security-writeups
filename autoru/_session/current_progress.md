@@ -22,6 +22,12 @@
 - Email-код 6 цифр, phone-код 4 цифры; `retpath` задаётся клиентом. Bearer не встречался.
 - Единственная содержательная поверхность — auth-флоу (`auth.auto.ru/-/ajax/auth/*`).
 
+## ⏭ ПЕРВЫЙ ВОПРОС СЛЕД. СЕССИИ
+Пользователь попросит: **«дай данные для настройки сканера для Burp»**.
+→ Ответить готовыми значениями из **`01-recon/BURP-SETUP-DATA.md`** (scope-регэкспы, заголовок,
+галочки, throttling, Logger++, расширения). Помнить: у него **Burp Community — Active Scanner нет**,
+это scope+Logger+++Autorize/Param Miner; автоскан — только Pro.
+
 ## Следующий шаг (после пересбора трафика)
 1. Пересобрать по `01-recon/PRE-SCAN-CHECKLIST.md`: исправить Scope на `^(.*\.)?auto\.ru$` /
    `^(.*\.)?avto\.ru$` / `^(.*\.)?apiauto\.ru$`; bank/finance убрать; Logger++ без scope-фильтра.
