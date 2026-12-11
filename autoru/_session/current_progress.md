@@ -4,23 +4,27 @@
 > **Продолжение работы:** «Прочитай `_session/current_progress.md` и продолжи».
 
 **Хантер:** Al_x_Pv · **Заголовок:** `X-Bug-Bounty: Al_x_Pv`
-**Прокси:** `http://127.0.0.1:8080` (Burp Community)
-**Стадия:** Фаза 0 — каркас создан, recon не начат
+**Прокси:** Burp **Community** `http://127.0.0.1:8080`
+**Стадия:** Анализ первых выгрузок Logger++ завершён; выявлена проблема скоупа; готов чек-лист пересбора
 **Отчётов:** 0 · **Подтверждённых уязвимостей:** 0
-**Аккаунты:** #1 продавец / #2 покупатель — не заведены (`.env` заполняет пользователь)
-**Активов к цели:** 0 запросов
+**Аккаунты:** #1 seller `id=31715121` (alias AU_ACC1) · #2 buyer `id=168024786` — залогинены в логах
 
-## Что сделано (Фаза 0)
-- Структура `autoru/` развёрнута по эталону `../myreviews/`.
-- Заполнены `scope.txt`, `out_of_scope.txt`, `_program/*`, `_templates/*`,
-  `_notes/{env-template,ACCOUNTS,feature-map,PROGRESS}.md`, `01-recon/*`,
-  `logs/README.md` + `logs/{seller,buyer}/`, все `0X-*/README.md`.
-- `_tools/` (ai-run/ai-bg/ai-bg-status/envload.sh) и `_notes/` парсеры (`parse_autoru_log.py`,
-  `parse_burp_log.py`, `parse_loggerpp.py`, `extract_bodies.py`).
+## Что сделано (сессия изучения JSON)
+- Разобраны оба JSON: `logs/seller/LoggerPlusPlus.json` (939) и `logs/buyer/LoggerPlusPlus.json` (563).
+- Диагностика по сырью: трафик = ~97–99% CDN (картинки/видео) + `auth.auto.ru`. **apex `auto.ru`=0,
+  `apiauto.ru`=0**, business/bank/ecredit=0. Не-картинок: 27 и 5.
+- **Найдена причина:** регэкспы скоупа `^.*\.auto\.ru$` и т.п. НЕ матчат apex (`auto.ru`,`avto.ru`,
+  `apiauto.ru`) → прод-приложение и API не попадали в скоуп (доказано тестом regex).
+- Задокументированы: `_notes/impact-candidates.md` (векторы×impact×статус), `01-recon/PRE-SCAN-CHECKLIST.md`.
 
-## Следующий шаг
-1. Пользователь: регистрирует аккаунты #1/#2, заполняет `.env`, делает первые экспорты в
-   `logs/seller/` и `logs/buyer/`.
-2. Агент: пассивный recon (`01-recon/RECON-PLAN.md` Фаза 1) — поддомены, JS-бандлы, публичные страницы.
-3. Разбор первых выгрузок: `python3 _notes/parse_autoru_log.py logs/seller --out 01-recon/filtered/seller`
-   (и `buyer`) → заполнить `_program/API.md`, `_notes/feature-map.md`.
+## Твёрдые факты из логов
+- Модель авторизации: cookie-сессия; `session.id`=`<user_id>|<phone>.7776000.<sign>`, `device_uid`, ttl 90д.
+- Email-код 6 цифр, phone-код 4 цифры; `retpath` задаётся клиентом. Bearer не встречался.
+- Единственная содержательная поверхность — auth-флоу (`auth.auto.ru/-/ajax/auth/*`).
+
+## Следующий шаг (после пересбора трафика)
+1. Пересобрать по `01-recon/PRE-SCAN-CHECKLIST.md`: исправить Scope на `^(.*\.)?auto\.ru$` /
+   `^(.*\.)?avto\.ru$` / `^(.*\.)?apiauto\.ru$`; bank/finance убрать; Logger++ без scope-фильтра.
+2. Прокликать объявления/чат/профиль/кабинет; убедиться, что в Logger++ есть `auto.ru`+`apiauto.ru` и JSON/XHR.
+3. Экспорт → `logs/{seller,buyer}/` → `python _notes/parse_autoru_log.py ...` → обновить карту API.
+4. Векторы A1/A4/A5 (auth/ATO) — точечно по своим аккаунтам.
