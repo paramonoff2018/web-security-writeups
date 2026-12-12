@@ -126,6 +126,22 @@
 ---
 
 ## 5. Чат — `/-/ajax/chat/` (20 методов)
+
+### 5.0 🤖 ИИ-бот `autoexpert` (DeepSeek) — отдельная поверхность
+| Признак | Значение | Источник |
+|---|---|---|
+| Имя бота | **`autoexpert`** | тело `chatBotPresets/` |
+| Модель | **DeepSeek** | `AUTOEXPERT_CUSTOM_PROGRAM_autoexpert-inline-suggests-deepseek` (541) |
+| Стриминг | да | `AUTOEXPERT_STREAMING`, `streaming` ×408 |
+| Бот + объявления | да | `AUTORUFRONT-37011_ai_chat_with_offers` |
+| Анализ картинок | да | `withAnalyzingCaptions` |
+| Тип комнаты бота | в трафике только `ROOM_TYPE_TECH_SUPPORT` и `ROOM_TYPE_OFFER` | `_all_bodies.txt` |
+
+Методы, связанные с ботом: `chatBotPresets/` (пресеты), `chatOfferSuggest/` (`offer_id`, `scope` —
+бот подтягивает объявление), `chatPostMessage/` (диалог). Гипотеза **excessive agency** →
+`_notes/impact-candidates.md` §3.
+
+### 5.1 Методы чата
 | Метод | S/B | Ключевые поля | Почему важно |
 |---|---|---|---|
 | `chatBootstrap/` | 21/10 | `session` (uuid) | большой ответ с экспериментами |
@@ -225,6 +241,7 @@
 ## 11. Кандидаты на проверку (по типам) — приоритет
 | Параметр | Где | Тип | Кандидат на | Приоритет |
 |---|---|---|---|---|
+| **текст/описание объявления** | `chatBotPresets` + `chatOfferSuggest` + бот `autoexpert` (DeepSeek) | строка | **stored prompt injection / excessive agency** | **0 (новое)** |
 | `room_id` | `chat/chatMessages`, `chatOpenRoom`, `chatPostMessage`, `chatRead`, `chatBlock` | hex32 | BOLA: чтение **и запись** в чужую переписку | **1** |
 | `id: [room_id]` | `chat/chatListByIds` | hex32[] | массовое чтение чужих комнат | **1** |
 | `offerIdHash` | `getOfferPhones`, `getRichVinReport`, `addToFavorites` | `<int>-<hex8>` | телефон/VIN владельца | **1** |

@@ -4,8 +4,8 @@
 > Здесь — готовые значения, которые надо вбить. Только **auto.ru**, **без банка/финансов**.
 >
 > ⚠️ **Burp Community не имеет Active Scanner** (это только Professional). «Настройка сканера» =
-> scope + идентификация + throttling + Logger++ + расширения (Autorize / Param Miner). Для настоящего
-> активного скана нужен Burp **Professional** (или ручной прогон + Autorize/Param Miner в Community).
+> scope + идентификация + throttling + Logger++. Для настоящего активного скана нужен Burp
+> **Professional** (или ручной прогон в Community).
 
 ## 1. Target → Scope → Include (добавлять ПО ОДНОМУ, Add после каждого)
 ```
@@ -44,12 +44,18 @@ Proxy → Options → Match and Replace → Add:
 - Экспорт сразу после прогона (Community не хранит историю): Export → JSON →
   `logs/seller/loggerpp-seller-<дата>.json` / `logs/buyer/loggerpp-buyer-<дата>.json`.
 
-## 6. Полезные расширения (Community-совместимые)
-- **Autorize** — матрица IDOR/BOLA (авто-повтор запросов с др. cookie).
+## 6. Полезные расширения (реально ставятся в Community)
 - **Param Miner** — поиск скрытых параметров/заголовков.
-- **JWT Editor** — анализ/подпись JWT.
-- **GraphQL Raider** — если GraphQL.
+- **Turbo Intruder** — скорость и **race conditions** (single-packet attack).
+- **HTTP Request Smuggler** — smuggling.
+- **JWT Editor** — анализ/подпись JWT (у нас JWT не встречался: API на cookie).
 - **Hackvertor** — кодирование payload.
+
+⛔ **НЕ ставятся** (Install неактивна): **Autorize**, **JS Link Finder**.
+Матрицу IDOR/BOLA делаем **вручную**: две сессии в Burp (#1 seller / #2 buyer) → Repeater →
+подмена cookie → сравнение ответов → подтверждение вторым запросом.
+Подробно — `TOOLS-SHORTCUT.md` §1.3.
+- **GraphQL Raider** не нужен: `/graphql` в трафике = 0 (GQL-методы идут как `/-/ajax/*`).
 - (Burp Collaborator НЕдоступен в Community → SSRF только с подтверждённым impact, без OOB-доменов.)
 
 ## 7. Проверка перед экспортом (главное!)

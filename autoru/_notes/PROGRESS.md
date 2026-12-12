@@ -5,11 +5,29 @@
 
 ## Статус
 - Программа: **Авто.ру (Т-Банк, Standoff 365)** · Хантер: **Al_x_Pv** (`X-Bug-Bounty: Al_x_Pv`)
-- Стадия: **Карта API собрана. `TECH.md` + `ENDPOINTS.md` + `SUBDOMAINS.md` заполнены по фактам.**
-  Следующее — построение матрицы IDOR/BOLA по своим объектам.
+- **Скоуп работы (2026-12-12): `auto.ru` + `auth.auto.ru`.** ⛔ Финтех выключен.
+  ⛔ `business.auto.ru` недоступен и не будет. Подробно — `01-recon/TARGETS.md`.
+- Стадия: **Карта API собрана. Найден ИИ-бот `autoexpert` (DeepSeek) — вектор №1.**
 - Отчётов отправлено: **0** · Подтверждённых уязвимостей: **0**
 - Аккаунты: #1 seller `id=31715121` (AU_ACC1) · #2 buyer `id=168024786` — залогинены в логах
-- Активы к цели: **apex `auto.ru` ловится** (533/385 запросов), `apiauto.ru` — по-прежнему 0
+- Активы к цели: **apex `auto.ru` ловится** (533/385 запросов), `apiauto.ru` — 0
+
+### 2026-12-12 — Найден ИИ-бот `autoexpert` + пересмотр скоупа
+- Что делали: потоково разобрали сырой экспорт на маркеры LLM (`_session/_tmp/ai_stream.py`),
+  проверили типы чат-комнат (`chat_ai_check.py`), прочитали лабу `web-llm-attacks/lab-...-llm-apis.md`.
+- **Факты:** бот **`autoexpert`**, модель **DeepSeek** (`AUTOEXPERT_CUSTOM_PROGRAM_autoexpert-inline-suggests-deepseek`,
+  541 вхождение), стриминг (`AUTOEXPERT_STREAMING`, ×408), бот отдаёт **карточки объявлений**
+  (`AUTORUFRONT-37011_ai_chat_with_offers`) и **анализирует изображения** (`withAnalyzingCaptions`).
+  Метод `chatBotPresets/` (`chatBotName`, `withAnalyzingCaptions`), `chatOfferSuggest/` (`offer_id`).
+- **Почему важно:** это **excessive agency** — LLM вызывает API от имени пользователя. Аналог лабы
+  PortSwigger (LLM → Newsletter API → `$(whoami)@`). Наш тест: управляет ли ботом текст **моего**
+  объявления, который видит **другой** покупатель → stored prompt injection.
+- **Скоуп пересмотрен:** финтех (`e-credit`/`ecredit`/`bankbus`) **выключен**, дилерский кабинет
+  **недоступен**. Остаётся `auto.ru` + `auth.auto.ru`. Гонки на квотах/промокодах сняты
+  (вне выплат без чужого impact).
+- Переписаны: `01-recon/TARGETS.md` (режим скоупа), `_notes/impact-candidates.md` (вектор №1 — бот),
+  `01-recon/ENDPOINTS.md` (§5.0 — бот), `01-recon/TOOLS-SHORTCUT.md` (шпаргалка под наш скоуп).
+- Следующий шаг: тест prompt injection по плану §3 в `_notes/impact-candidates.md` (своё объявление, #1→#2).
 
 ### 2026-12-12 — ENDPOINTS.md + SUBDOMAINS.md + коммит `1eb1210`
 - Что делали: слили `api-map.txt` обоих аккаунтов (`_session/_tmp/merge_api.py`), вытащили схемы

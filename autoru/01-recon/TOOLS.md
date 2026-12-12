@@ -46,10 +46,27 @@ python3 _notes/parse_autoru_log.py logs/buyer  --out 01-recon/filtered/buyer
 ```
 Подробности — `LOGS.md`.
 
-## Burp Community
-Расширения: **Autorize** (матрица IDOR), **Logger++**, **JWT Editor**, **Param Miner**,
-**Turbo Intruder**, **Hackvertor**, **GraphQL Raider** (если GraphQL).
-Нет Collaborator → SSRF только на подтверждённый impact, без OOB-доменов.
+## Burp Community — что реально стоит
+> Общая шпаргалка по инструментам (OSINT/recon, email, dorking, гигиена) — **`TOOLS-SHORTCUT.md`**.
+> Внешние ветки: `../../TOOLS.md` (общий справочник), `../../timeweb/01-recon/TOOLS.md`,
+> `../../_shared/` (шаблоны отчётов/PoC/чек-листы).
+
+Устанавливается (BApp Store → Install):
+- **Logger++** (обязательно) · **Param Miner** · **Turbo Intruder** (race conditions)
+- **HTTP Request Smuggler** · **JWT Editor** · **Hackvertor**
+
+⛔ **НЕ устанавливается** (кнопка Install неактивна): **Autorize**, **JS Link Finder**.
+Во всех наших доках, где Autorize указан как инструмент IDOR, заменяем на **ручную матрицу**
+(две сессии в Burp → Repeater → смена cookie) — см. `TOOLS-SHORTCUT.md` §1.3.
+
+⛔ **GraphQL Raider** не нужен: `/graphql` в трафике = 0, GQL-методы идут как `/-/ajax/*`.
+
+Ограничения Community:
+- нет **Collaborator** → blind SSRF/XXE/OOB-SQLi подтверждать нечем (и без impact не принимаются);
+- нет **Active Scanner** → «настройка сканера» = scope + `X-Bug-Bounty` + throttling + Logger++;
+- история **не сохраняется** между перезапусками → экспорт сразу после прогона.
+
+Границы: работаем по **авто-сегменту + `business.auto.ru`**; **финтех (e-credit/ecredit/bankbus) не трогаем**.
 
 ## Заметки по окружению (важно)
 - Вывод терминала в чат **не возвращается** → писать в файл (`ai-run`/`ai-bg`), читать файловым инструментом.

@@ -17,9 +17,13 @@
 ## 1. Окружение и инструменты
 - [ ] **Burp Suite Community Edition** запущен, proxy `127.0.0.1:8080`, браузер через прокси, установлен CA-серт Burp.
 - [ ] Community-ограничения учтены: **нет** Burp Collaborator (SSRF только с подтверждённым impact, без OOB),
-      **нет** автосканера (только ручной трафик/Autorize), нет scheduled-tasks.
-- [ ] Расширения (BApp Store): **Logger++** (обязательно), **Autorize** (матрица IDOR/BOLA),
-      **JWT Editor**, **Param Miner** (по необходимости), **GraphQL Raider** (если GraphQL).
+      **нет** автосканера (только ручной трафик), нет scheduled-tasks.
+- [ ] Расширения (BApp Store): **Logger++** (обязательно), **Param Miner**, **Turbo Intruder**,
+      **HTTP Request Smuggler**, **JWT Editor**, **Hackvertor**.
+      ⛔ **Autorize НЕ ставится** (Install неактивна) → матрицу IDOR делаем вручную:
+      две сессии (#1/#2) → Repeater → подмена cookie → подтверждение вторым запросом
+      (см. `TOOLS-SHORTCUT.md` §1.3).
+      ⛔ **GraphQL Raider** не нужен (`/graphql` = 0), **JS Link Finder** не ставится.
 - [ ] Интерцепт (**Proxy → Intercept is off**) выключен, чтобы фон не тормозил, либо включён осознанно.
 
 ## 2. Идентификация трафика (ник + заголовок) — ПОЛНАЯ СТРОКА
