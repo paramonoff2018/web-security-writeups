@@ -10,7 +10,7 @@
 - `LOGS.md` — **как отдать экспорт Burp/Logger++ по каждому аккаунту**
 - `SUBDOMAINS.md` — выжимка по `*.auto.ru`, `*.apiauto.ru`, `*.ecredit.*`, `bankbus`
 - `ENDPOINTS.md` — эндпоинты и параметры (по мере нахождения)
-- `TECH.md` — стек и фингерпринт (Wappalyzer)
+- `TECH.md` — **стек и фингерпринт (заполнено по заголовкам/HTML/`app-config` из выгрузок Logger++)**
 - `raw/` — сырые выгрузки (в git не попадает)
 - `filtered/` — выжимки после парсинга (`seller/`, `buyer/`) — в git не попадает
 

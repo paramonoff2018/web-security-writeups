@@ -5,13 +5,28 @@
 
 ## Статус
 - Программа: **Авто.ру (Т-Банк, Standoff 365)** · Хантер: **Al_x_Pv** (`X-Bug-Bounty: Al_x_Pv`)
-- Стадия: **Анализ первых выгрузок Logger++ завершён.** Найдена проблема скоупа (`^.*\.auto\.ru$` не
-  матчит apex) → пересбор трафика по `01-recon/PRE-SCAN-CHECKLIST.md`.
+- Стадия: **Пересбор трафика выполнен; `01-recon/TECH.md` заполнен фактами.** Дальше — карта API
+  по бандлам и матрица IDOR/BOLA.
 - Отчётов отправлено: **0** · Подтверждённых уязвимостей: **0**
 - Аккаунты: #1 seller `id=31715121` (AU_ACC1) · #2 buyer `id=168024786` — залогинены в логах
-- Активов к цели: реальные запросы были (Logger++), но в скоуп попал почти только CDN + auth
+- Активы к цели: **apex `auto.ru` теперь ловится** (533/385 запросов), `apiauto.ru` — по-прежнему 0
 
-### 2026-12-11 — Изучение двух выгрузок Logger++ (seller 939 / buyer 563)
+### 2026-12-12 — Заполнение `01-recon/TECH.md` (стек и фингерпринт)
+- Что делали: сняли фингерпринт из **реальных** выгрузок (seller 1115 / buyer 1466 записей):
+  заголовки ответов, HTML-страницы, inline `app-config` / `app-config-client`, `Request.AsBase64`.
+- Чем: `_session/_tmp/tech_probe2.py`, `tech_probe3.py`, `app_config.py`, `appids.py`, `reqh_probe.py`,
+  `httpver.py`, `sid_attrs.py`, `csp_cfg.py`, `cookienames.py`, `setcookie_attrs.py`, `proto_probe.py`.
+- Результат (факты): `Server: ycalb` (Yandex Cloud ALB) + CDN `nginx`; **HTTP/2** (1085/1114);
+  **React 19.3.1** + webpack 65 + @loadable + core-js 3.47.0 + susanin/redux; **9 микрофронтендов
+  `af-*`** со схемой `/-/ajax/<app>/`; `X-Powered-By` отсутствует; **Preact/Next.js — 0**;
+  `cookiesDomain=.auto.ru`, `autoru_sid` HttpOnly/Secure/без SameSite, `_csrf_token` SameSite=Lax;
+  CSP с `nonce` **и** `unsafe-inline` одновременно; `X-CSRF-Token` в 483/483 POST; Bearer — 0.
+- Вывод/вердикт: стек задокументирован как **навигация к PoC**, не как находка (версии/техинфо вне выплат).
+  Исправлены устаревшие утверждения: «Preact» в `_program/API.md`, «Wappalyzer» в
+  `01-recon/README.md` и `_program/CHECKLIST.md`.
+- Следующий шаг: разбор JS-бандлов `st.avto.ru/autoru/*_1.js` → полный список `/-/ajax/*`, затем BOLA.
+
+### 2026-12-11 — Изучение двух выгрузок Logger++ (первый прогон 939 / 563)
 - Что делали: разобрали оба JSON, отфильтровали по scope, классифицировали трафик.
 - Чем: `_notes/parse_autoru_log.py` + диагностика сырья (`_session/_tmp/diag.py`, `regex_test.py`).
 - Результат: ~97–99% CDN (avatars/st/photo/playlist) + `auth.auto.ru`. **apex `auto.ru`=0, `apiauto.ru`=0.**
@@ -23,7 +38,9 @@
 ## Сводка закрытых шагов (НЕ перепроверять)
 | Шаг | Вектор | Вердикт |
 |---|---|---|
-| — | — | пока пусто |
+| Стек/фингерпринт | TECH.md | **закрыт 2026-12-12** — React 19.3.1, ycalb, 9 микрофронтендов, `cookiesDomain=.auto.ru` |
+| «Preact в стеке» | TECH/API.md | **опровергнуто** — 0 вхождений в обоих экспортах |
+| Документация API | apiauto.ru | подтверждено повторно: **0 запросов**, весь API — apex `auto.ru/-/ajax/*` |
 
 ## Журнал
 
