@@ -37,7 +37,7 @@ SELECT * FROM products WHERE category = 'Corporate gifts' OR 1=1--' AND released
 
 Проверка через браузер → лаба **Solved** ✅.
 
-## Защита
+## Рекомендации
 
 - Параметризованные запросы (prepared statements).
 - Валидация ввода.
