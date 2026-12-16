@@ -89,8 +89,8 @@
 - День 1 (инвентаризация) ✅, День 2 (ABOUT/OFFERS) ✅, День 3 (REPORT_TEMPLATE+EXAMPLE) ✅.
 - День 4 (case-01 CSRF) ✅, День 6 (case-02 SQLi + черновик PITCH) ✅, День 5 (PORTFOLIO черновик) ✅.
 - День 7: лаба для разбора #1 выбрана — **PortSwigger «Basic clickjacking with CSRF token protection»**,
-  план `02_PUBLIC_WRITEUPS/_LAB1-PLAN.md` набросан. **НЕ сделаны мелочи:** `git commit/push` недели 1
-  (case-01/02, PITCH, PORTFOLIO, AGENT-*, MICRO-SPRINTS) + `METRICS.md` (неделя 1) + ревью недели.
+  план `02_PUBLIC_WRITEUPS/_LAB1-PLAN.md` набросан. Приоритеты (case-01/02), PITCH, PORTFOLIO,
+  AGENT-*, MICRO-SPRINTS, METRICS (нед. 1) — **коммит `03cb558` + пуш в `main` сделаны.**
 - PortSwigger: ~17+/129. Большинство **🟡 «понимаю концепцию, не закреплено»**, ~20% 🔴. См. `05_LEARNING/PROGRESS.md`.
 - MyReviews — **эталон** разбора. Кейсы: case-01 (CSRF), case-02 (SQLi), case-03 (MAX Race Condition).
   Есть `01_PROFILE/BOUNTY-STATS.md` (2 принятых + 4 informative).

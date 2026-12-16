@@ -85,10 +85,10 @@
 
 - [x] (2.5 ч) Оформить `03_CASES/case-02-<name>.md` (по шаблону дня 4).
 - [x] (1 ч) Собрать черновик `01_PROFILE/PITCH.md` (будущая PDF-витрина: тексты).
-- [ ] (1 ч) `git add -A && git commit -m "sprint: week1 - portfolio foundation" && git push`.
-- [ ] (30 мин) Обновить `METRICS.md` (неделя 1).
+- [x] (1 ч) `git add -A && git commit -m "sprint: week1 - portfolio foundation" && git push`.
+- [x] (30 мин) Обновить `METRICS.md` (неделя 1).
 
-**Итог дня:** `case-02-sqli-where-clause.md` + черновик `PITCH.md` готовы. Коммит/пуш и METRICS — переносим на след. сессию.
+**Итог дня:** `case-02-sqli-where-clause.md` + черновик `PITCH.md` готовы. Коммит `03cb558` + пуш в `main` сделаны. METRICS.md обновлён (неделя 1 + ревью).
 **Заминки:** ___
 **Следующий шаг:** ___
 
