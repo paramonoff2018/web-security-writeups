@@ -1,9 +1,10 @@
 # CASE-01: CSRF без защиты (смена email)
 
 **Тип:** lab (PortSwigger Web Security Academy)
-**Категория:** web / CSRF (CWE-352)
+**Категория:** web / CSRF (CWE-352, OWASP A01:2021)
+**Источник:** PortSwigger Academy — «CSRF vulnerability with no defenses» (Apprentice)
 **Дата:** 2026-12-14
-**Статус:** черновик (дополнить фикс-кодом)
+**Статус:** готов (кейс с фиксом; полный отчёт-пример — `01_PROFILE/EXAMPLE_REPORT.md`)
 
 ## Контекст
 

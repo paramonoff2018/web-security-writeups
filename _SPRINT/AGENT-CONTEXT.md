@@ -65,6 +65,11 @@
 - **VS Codium + Continue по SSH на kali-vm.** Вывод команд в чат НЕ возвращается
   (`Output capture is not yet available`). Обход: **`ai-run "cmd"`** -> вывод в `./.ai-out/last.log`.
   Долгие: `ai-bg "cmd"` + `ai-bg-status`.
+- ⚠️ **ЛОВУШКА CWD (важно!)** `ai-run` пишет лог в `$PWD/.ai-out/last.log`, а шелл ПОМНИТ
+  последний `cd`. Если cwd ушёл в другую папку (было: `_shared`) — лог уходит туда, а я читаю
+  `_SPRINT/.ai-out/last.log` и вижу застывший старый вывод. Лечение: в начале команды
+  `cd /home/kali/pentest-ai/web-security-writeups/_SPRINT && ...`. Глобальный регламент
+  терминала: `myreviews/_tools/GLOBAL-RULES.md` (установлен в `~/.continue/rules/`).
 - **Workspace = папка `_SPRINT`** (`/home/kali/pentest-ai/web-security-writeups/_SPRINT`).
   Значит пути инструментов — **от `_SPRINT`** (`HANDOFF.md`, `00_STRATEGY/...`).
 - ✅ `read_file`/`edit`/`create_new_file` по **относительному** пути — работают, UTF-8 чистый.

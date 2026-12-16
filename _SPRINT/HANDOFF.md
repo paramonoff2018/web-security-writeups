@@ -83,25 +83,27 @@
 - Kali-путь репо: `/home/kali/pentest-ai/web-security-writeups`.
 - Git: `https://github.com/paramonoff2018/web-security-writeups` (публичный).
 
-## Текущее состояние (обновлено 15.12.2026)
+## Текущее состояние (обновлено 16.12.2026)
 
-- **Спринт идёт.** День 1 закрыт (инвентаризация + честный PROGRESS), **День 2 закрыт** —
-  позиционирование: `ABOUT.md` (Кто я / связка / контакты / формат) + `OFFERS.md` (3 оффера) + чек.
-- **Далее по плану: День 3 — отчёт (`REPORT_TEMPLATE.md` + `EXAMPLE_REPORT.md`).**
-- PortSwigger: ~17+/129. Честно: большинство **🟡 «понимаю концепцию, не закреплено»**,
-  ~20% 🔴 «слепо», есть незафиксированные (старый комп). См. `05_LEARNING/PROGRESS.md`.
-- Учёба: **практик** — надо «рожать» решение самому, объяснять ход мысли (см. AGENT-CONTEXT п.4.5).
-- MyReviews — **эталон** разбора. Кейсы: `case-01` (CSRF), `case-03` (MAX Race Condition, Standoff,
-  informative 09.11.2026). Есть `01_PROFILE/BOUNTY-STATS.md` (2 принятых + 4 informative).
-- Правки по ревью README от 14.12 внесены (csrf/sqli разделы, xss README+чистка, templates,
-  _shared/README, _INVENTORY). Сводка — `03_CASES/_README-REVIEW.md`.
-- Последний коммит/pr: см. `git log --oneline -3`.
+- **Спринт идёт.** Неделя 1, дни 1–7 закрыты (кроме мелочей).
+- День 1 (инвентаризация) ✅, День 2 (ABOUT/OFFERS) ✅, День 3 (REPORT_TEMPLATE+EXAMPLE) ✅.
+- День 4 (case-01 CSRF) ✅, День 6 (case-02 SQLi + черновик PITCH) ✅, День 5 (PORTFOLIO черновик) ✅.
+- День 7: лаба для разбора #1 выбрана — **PortSwigger «Basic clickjacking with CSRF token protection»**,
+  план `02_PUBLIC_WRITEUPS/_LAB1-PLAN.md` набросан. **НЕ сделаны мелочи:** `git commit/push` недели 1
+  (case-01/02, PITCH, PORTFOLIO, AGENT-*, MICRO-SPRINTS) + `METRICS.md` (неделя 1) + ревью недели.
+- PortSwigger: ~17+/129. Большинство **🟡 «понимаю концепцию, не закреплено»**, ~20% 🔴. См. `05_LEARNING/PROGRESS.md`.
+- MyReviews — **эталон** разбора. Кейсы: case-01 (CSRF), case-02 (SQLi), case-03 (MAX Race Condition).
+  Есть `01_PROFILE/BOUNTY-STATS.md` (2 принятых + 4 informative).
+- Последний коммит: `239124f day2: positioning...`. Следующий коммит — «week1: portfolio foundation».
 
 ## Что дальше
 
-1. Открыть `FILE-MAP.md` — понять, что где. Затем `MICRO-SPRINTS.md` (текущий день).
-2. Сделать задачу дня, отметить `[x]` + «Итог дня».
-3. Вечером — 1 ч лаб фоном (`05_LEARNING/PROGRESS.md`).
+1. **Закрыть хвосты недели 1:** `git add -A && git commit -m "week1: portfolio foundation" && git push`;
+   обновить `METRICS.md` + ревью недели (`✅ Итог недели 1` в MICRO-SPRINTS).
+2. **Доделать лабу дня 7** (PortSwigger «Basic clickjacking with CSRF token protection») —
+   фоном, 1 ч. Прогресс — в `05_LEARNING/PROGRESS.md`.
+3. **Неделя 2:** развернуть `_LAB1-PLAN.md` в `lab-01-clickjacking-csrf-token.md` по `_TEMPLATE.md`,
+   вычитать, опубликовать, собрать PDF из `PITCH.md`.
 4. Артефакты — в папки, решения — в `00_STRATEGY/DECISIONS.md`, метрики — в `METRICS.md`.
 
 ## Принципы
