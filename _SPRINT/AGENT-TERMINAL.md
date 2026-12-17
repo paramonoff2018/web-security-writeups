@@ -25,6 +25,10 @@
 ## Пути
 - Workspace = `_SPRINT`. Инструменты (read/edit/create) — по **относительному** пути от `_SPRINT`.
 - `../`, `~`, `file:///` в инструментах **не работают**. Файлы вне workspace — только через терминал.
+- ⚠️ **НЕ передавать `create_new_file` абсолютный путь!** Он не «уважает» `/home/...` — создаёт файл
+  ВНУТРИ workspace по хвосту пути (было: `_SPRINT/home/kali/.../authentication/x.md`). Для файлов
+  вне `_SPRINT` (напр. `authentication/`, `csrf/`) — создавать через терминал (heredoc/printf) или
+  создать в workspace и `cp` по нужному пути, потом убрать лишнее.
 - Kali-путь репо: `/home/kali/pentest-ai/web-security-writeups` (на уровень выше `_SPRINT`).
 
 ## Если срочно нужен вывод, а `ai-run` не виден
