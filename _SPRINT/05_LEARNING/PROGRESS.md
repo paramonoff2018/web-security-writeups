@@ -15,7 +15,7 @@
 | SQL Injection      | 2        | 18    | 🟡      | синтаксис «плавает», прогнать по памяти         |
 | XSS                | 3        | 30    | 🔴→🟡   | сделаны с ИИ, не освоены — на переработку руками|
 | Access Control     | 0        | 13    | —       | приоритет (IDOR/BOLA)                           |
-| Authentication     | 1        | 14    | 🟡      | идея есть, детали не помню                      |
+| Authentication     | 2        | 14    | ✅      | 2FA-bypass разобран: «2FA — свойство сессии, а не экран». См. authentication/02-2fa-simple-bypass.md |
 | API testing        | 2        | 5     | 🟡      |                                                |
 | Web LLM Attacks    | 2        | 3     | 🟡      | моя ниша — добить и понять                     |
 | Web Cache Deception| 2        | 13    | 🟡      |                                                |

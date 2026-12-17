@@ -83,18 +83,17 @@
 - Kali-путь репо: `/home/kali/pentest-ai/web-security-writeups`.
 - Git: `https://github.com/paramonoff2018/web-security-writeups` (публичный).
 
-## Текущее состояние (обновлено 16.12.2026)
+## Текущее состояние (обновлено 17.12.2026)
 
-- **Спринт идёт.** Неделя 1, дни 1–7 закрыты (кроме мелочей).
-- День 1 (инвентаризация) ✅, День 2 (ABOUT/OFFERS) ✅, День 3 (REPORT_TEMPLATE+EXAMPLE) ✅.
-- День 4 (case-01 CSRF) ✅, День 6 (case-02 SQLi + черновик PITCH) ✅, День 5 (PORTFOLIO черновик) ✅.
-- День 7: лаба для разбора #1 выбрана — **PortSwigger «Basic clickjacking with CSRF token protection»**,
-  план `02_PUBLIC_WRITEUPS/_LAB1-PLAN.md` набросан. Приоритеты (case-01/02), PITCH, PORTFOLIO,
-  AGENT-*, MICRO-SPRINTS, METRICS (нед. 1) — **коммит `03cb558` + пуш в `main` сделаны.**
-- PortSwigger: ~17+/129. Большинство **🟡 «понимаю концепцию, не закреплено»**, ~20% 🔴. См. `05_LEARNING/PROGRESS.md`.
-- MyReviews — **эталон** разбора. Кейсы: case-01 (CSRF), case-02 (SQLi), case-03 (MAX Race Condition).
-  Есть `01_PROFILE/BOUNTY-STATS.md` (2 принятых + 4 informative).
-- Последний коммит: `239124f day2: positioning...`. Следующий коммит — «week1: portfolio foundation».
+- **Неделя 1 — ЗАКРЫТА** (18.12-17.12). Итог — в `MICRO-SPRINTS.md` (`✅ Итог недели 1`).
+- Все дни 1–7 закрыты. Коммиты `03cb558`, `8f0bab6` + пуш в `main`.
+- Свежая лаба (фон): **2FA Simple Bypass** (Authentication) — разобрана и записана:
+  `authentication/02-2fa-simple-bypass.md`. Authentication 2/14 ✅.
+  Суть: 2FA как экран, а не свойство сессии (состояния `anonymous`/`pending_2fa`/`full`).
+- PortSwigger: ~19+/129. См. `05_LEARNING/PROGRESS.md`.
+- **Дальше — НЕДЕЛЯ 2:** развернуть `02_PUBLIC_WRITEUPS/_LAB1-PLAN.md` (clickjacking+CSRF-token)
+  в `lab-01-...md` по `_TEMPLATE.md`, вычитать, опубликовать; собрать PDF из `PITCH.md`.
+- Последний коммит: см. `git log --oneline -3` (неделя 2 начнёт новые).
 
 ## Что дальше
 
