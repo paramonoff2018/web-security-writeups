@@ -23,6 +23,7 @@
 | NoSQL Injection    | 1        | 4     | 🟡      |                                                |
 | Race Conditions    | 2        | 6     | 🟡      |                                                |
 | XXE                | 1        | 9     | 🟡      |                                                |
+| Clickjacking       | 1        | 5     | ✅      | обход CSRF-токена через iframe; фикс frame-ancestors. См. clickjacking/01-... |
 
 ## Честная оценка (14.12.2026)
 

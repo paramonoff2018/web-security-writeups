@@ -1,6 +1,8 @@
 # ПЛАН разбора #1 (неделя 1, день 7 -> неделя 2)
 
-> Выбрать лабу и набросать. Потом разворачиваем в `lab-01-<name>.md` по `_TEMPLATE.md`.
+> Статус: **разбор ГОТОВ** -> `clickjacking/01-clickjacking-csrf-token-protection.md`
+> (лежит в тематической папке репо, рядом с `authentication/`, `csrf/`).
+> Дальше: вычитать, решить площадку публикации, собрать PDF.
 
 ## Выбранная лаба
 - Тема/источник: **PortSwigger Web Security Academy** — «Basic clickjacking with CSRF token protection».
