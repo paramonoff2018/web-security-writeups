@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Александр — AppSec / web-API / LLM-security</title>
+<style>
+@page {
+  size: A4;
+  margin: 18mm 16mm 16mm 16mm;
+  @bottom-center { content: counter(page) " / " counter(pages); font-size: 9pt; color: #888; }
+}
+@page :first { margin: 0; }
+* { box-sizing: border-box; }
+body {
+  font-family: "DejaVu Sans", "Lato", sans-serif;
+  font-size: 10.5pt; line-height: 1.55; color: #1d1d1f; margin: 0;
+}
+.cover {
+  height: 297mm; padding: 40mm 22mm; display: flex; flex-direction: column;
+  justify-content: center; background: #0f172a; color: #fff; page-break-after: always;
+}
+.cover h3 { font-size: 34pt; margin: 0 0 6mm 0; letter-spacing: -0.5pt; }
+.cover .role { font-size: 15pt; color: #7dd3fc; font-weight: 600; margin-bottom: 10mm; }
+.cover .quote { font-size: 11.5pt; color: #cbd5e1; font-style: italic; line-height: 1.5;
+  border-left: 3px solid #7dd3fc; padding-left: 6mm; margin-bottom: 12mm; }
+.cover .contacts { font-size: 10pt; color: #94a3b8; line-height: 1.9; }
+.cover .contacts strong { color: #e2e8f0; }
+h2 {
+  font-size: 16pt; margin: 9mm 0 4mm 0; padding-bottom: 2mm;
+  border-bottom: 2px solid #0f172a; color: #0f172a; page-break-after: avoid;
+}
+h3 { font-size: 12pt; margin: 6mm 0 2mm 0; color: #0f172a; page-break-after: avoid; }
+p { margin: 0 0 3mm 0; text-align: justify; }
+ul, ol { margin: 0 0 3mm 0; padding-left: 6mm; }
+li { margin-bottom: 1.6mm; }
+strong { color: #0f172a; }
+em { color: #334155; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 9pt;
+  background: #f1f5f9; padding: 0.5mm 1.2mm; border-radius: 2px; color: #0f172a; }
+pre { background: #0f172a; color: #e2e8f0; padding: 4mm; border-radius: 3px;
+  font-size: 8.5pt; line-height: 1.45; overflow-x: auto; page-break-inside: avoid; }
+pre code { background: none; color: inherit; padding: 0; }
+hr { border: none; border-top: 1px solid #e2e8f0; margin: 5mm 0; }
+.section { page-break-inside: avoid; }
+</style></head>
+<body>
+
+    <div class="cover">
+      <h3>Александр</h3>
+      <div class="role">AppSec / web-API / LLM-security</div>
+      <div class="quote">Закрываю уязвимости до релиза — и объясняю, почему они появились.
+      Мыслю как аналитик: закономерность → гипотеза → доказательство → фикс.</div>
+      <div class="contacts">
+        <strong>Telegram:</strong> @Al_x_Pv<br>
+        <strong>E-mail:</strong> reclamayan@yandex.ru<br>
+        <strong>GitHub:</strong> github.com/paramonoff2018<br>
+        <strong>Ники:</strong> OxWhitePwn (red team) · Al_x_Pv (bug bounty)
+      </div>
+    </div>
+    
+<h2>Кто я и чем отличаюсь</h2>
+<p>5 лет 10 месяцев — Data / Analytics Engineer в e-commerce (Python, ETL, Airflow, ClickHouse), год разработки MVP до продакшена, последние два года — LLM-агенты (DeepSeek, GPT). Теперь — безопасность веб-приложений и API.</p>
+<p><strong>Что это даёт заказчику:</strong></p>
+<ul>
+<li><strong>Вижу закономерности, а не только payload'ы.</strong> Опыт аналитика: аномалия в данных или в поведении системы — это гипотеза об уязвимости. Так находятся логические баги, которые сканер не видит.</li>
+<li><strong>Даю фикс в коде, а не только факт взлома.</strong> Я разработчик: отчёт заканчивается патчем или конфигом, который можно применить в тот же день.</li>
+<li><strong>Понимаю LLM изнутри.</strong> Строил агентов — знаю, где именно их ломают: prompt injection, excessive agency, утечка контекста через RAG.</li>
+</ul>
+<h2>Чем полезен: три формата работы</h2>
+<p><strong>1. Субподряд: web/API-пентест.</strong> Беру «руки» на проект: разведка → эксплуатация → отчёт с PoC по вашему шаблону. Сроки держу. Оформление: НПД, договор, чек. <em>Кому:</em> пентест-компании и интеграторы, которым нужны исполнители под поток задач.</p>
+<p><strong>2. AppSec-обзор продукта.</strong> Код-ревью и конфигурация (заголовки, CORS, cookies, CI/CD), приоритизированный отчёт с фиксом в коде. Проверяю бизнес-логику: где ломается процесс, а не только где «кривой параметр». <em>Кому:</em> продуктовые команды перед релизом или после инцидента.</p>
+<p><strong>3. LLM-security аудит.</strong> Проверяю LLM-фичу перед продом: prompt injection, excessive agency (что агент может сделать без спроса), утечка контекста и RAG, безопасность tool-calling. Отчёт — на понятном бизнесу языке, плюс конкретные правки промптов и границ. <em>Кому:</em> команды, которые катят LLM-ассистентов и агентов в прод.</p>
+<h2>Доказательство формы: фрагмент отчёта</h2>
+<p><strong>Находка: CSRF в форме смены email. Критичность — High, CVSS 3.1 — 8.1.</strong></p>
+<p><em>Как это читает менеджер:</em> «Злоумышленнику не нужны учётные данные — достаточно, чтобы сотрудник открыл чужую страницу. На email завязано восстановление пароля, то есть это фактически дверь к захвату аккаунта».</p>
+<p><em>Причина:</em> запрос <code>POST /my-account/change-email</code> принимается без CSRF-токена и без проверки <code>Origin</code> или <code>Referer</code>. Браузер жертвы сам прикладывает сессионную cookie.</p>
+<p><em>Фикс (сервер):</em></p>
+<pre><code>
+# проверка токена и Origin на изменяющих запросах
+if not hmac.compare_digest(form.get("csrf", ""), session["csrf"]):
+    abort(403)
+if request.headers.get("Origin") not in ALLOWED_ORIGINS:
+    abort(403)
+resp.set_cookie("session", value, samesite="Lax", secure=True, httponly=True)
+</code></pre>
+<p><em>Полный отчёт с шагами PoC — <code>01_PROFILE/EXAMPLE_REPORT.md</code> в репозитории.</em></p>
+<h2>Кейсы</h2>
+<p><strong>Кейс 01. CSRF без защиты (смена email), PortSwigger Academy.</strong> Форма меняла email без токена — угон аккаунта через восстановление пароля. CVSS 8.1. Фикс: токен, проверка Origin, SameSite. <em>Кейс с фиксом в коде.</em></p>
+<p><strong>Кейс 02. SQL-инъекция в фильтре категорий, PortSwigger Academy.</strong> Конкатенация параметра в запрос — доступ к скрытым (невыпущенным) товарам, обход бизнес-правила <code>released = 1</code>. Фикс: параметризованные запросы и минимальные права БД.</p>
+<p><strong>Кейс 03. Race Condition в лимитах, публичная bug bounty (Standoff365, MAX для бизнеса).</strong> Отсутствие атомарной блокировки при создании каналов — обход лимита «1 канал для самозанятых» одновременными запросами. Отчёт принят как informative («риск принимается») — публичный разбор бизнес-логики, а не выдуманный баг.</p>
+<p><strong>Публикация.</strong> Статья «Один клик, который вы не делали: кликджекинг в 2027-м» — Habr. Разборы: <code>clickjacking/</code>, <code>authentication/</code>, <code>csrf/</code> в репозитории.</p>
+<h2>Как я работаю</h2>
+<ol>
+<li><strong>20-минутный созвон</strong> — что за система, что болит, что в скоупе.</li>
+<li><strong>Скоуп и правила</strong> — письменно: что тестируем, что нет, окно работ, контакты для эскалации.</li>
+<li><strong>Работа</strong> — без «шума» в проде: аккуратные проверки, логи, откат.</li>
+<li><strong>Отчёт</strong> — резюме для менеджмента, техническая часть с PoC, фикс, приоритеты.</li>
+<li><strong>Разбор находок</strong> — созвон с командой, ответы на вопросы, помощь с патчем.</li>
+</ol>
+<p><strong>Сроки:</strong> отчёт — 3–5 рабочих дней после окончания теста; срочно — 24–48 часов. <strong>Оформление:</strong> самозанятый (НПД): договор, счёт, чек. NDA — подписываю. <strong>Формат:</strong> разовый аудит, субподряд или ретейнер (N часов в месяц).</p>
+<p><em>Если нужно — работаю по вашему шаблону отчёта и в вашем трекере.</em></p>
+<h2>Что дальше</h2>
+<p>Если у вас есть система, которую страшно выпускать, или поток задач, который некому закрыть — давайте 15 минут. Я скажу честно, нужен ли вам пентест, или достаточно проверки конфигурации.</p>
+<p><strong>Telegram: <code>@Al_x_Pv</code></strong> · e-mail: reclamayan@yandex.ru <strong>GitHub: github.com/paramonoff2018</strong></p>
+<p><em>Ссылки на живые разборы и кейсы — в репозитории. Всё, что показано в витрине, — легальные стенды и публичные программы.</em></p>
+</body></html>
