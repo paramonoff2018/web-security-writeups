@@ -11,6 +11,7 @@
 | Burp-расширения и ограничения Community | [раздел ниже](#-burp-suite-community) |
 | Рабочие флаги, proxy, rate-limit, fallback через `crt.sh` (Timeweb) | [`timeweb/01-recon/TOOLS.md`](./timeweb/01-recon/TOOLS.md) |
 | Шаблоны отчётов / PoC / чек-листы | [`_shared/`](./_shared/) |
+| **LLM / AI-security: стек и методы** | [`TOOLS-LLM.md`](./TOOLS-LLM.md) |
 
 **Типы инструментов:** 🌐 — веб-сервис (нужна регистрация, есть лимиты) · 💻 — локальная утилита (CLI/GUI).
 

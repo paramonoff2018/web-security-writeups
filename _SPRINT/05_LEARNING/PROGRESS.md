@@ -17,7 +17,7 @@
 | Access Control     | 0        | 13    | —       | приоритет (IDOR/BOLA)                           |
 | Authentication     | 2        | 14    | ✅      | 2FA-bypass разобран: «2FA — свойство сессии, а не экран». См. authentication/02-2fa-simple-bypass.md |
 | API testing        | 2        | 5     | 🟡      |                                                |
-| Web LLM Attacks    | 2        | 3     | 🟡      | моя ниша — добить и понять                     |
+| Web LLM Attacks    | 3        | 3     | ✅      | все 3 пройдены: API/excessive agency + indirect prompt injection в AI-сканере (Confused Deputy). Стек — `TOOLS-LLM.md` |
 | Web Cache Deception| 2        | 13    | 🟡      |                                                |
 | Path Traversal     | 1        | 6     | 🟡      |                                                |
 | NoSQL Injection    | 1        | 4     | 🟡      |                                                |
