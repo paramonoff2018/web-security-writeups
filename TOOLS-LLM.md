@@ -1,4 +1,4 @@
-# 🔴 LLM / AI-security: рабочий стек (конспект)
+﻿# 🔴 LLM / AI-security: рабочий стек (конспект)
 
 > Источник: вебинар Ciber ED (22.12.2026) + практика в PortSwigger Academy (web-llm-attacks/).
 > Принцип: **не свалка**, а карта — этап → что даёт → чем делать → как проверить.
@@ -160,6 +160,7 @@ print(codecs.encode(s, 'rot13'))
   excessive agency, sensitive information disclosure, …). Отдельной строки в «обычном»
   OWASP Top 10 нет — как и с кликджекингом; значит, и не мониторят.
 - Мой разбор: `web-llm-attacks/03-ai-scanner-indirect-prompt-injection.md`.
+- **RAG / AI-агенты** (архитектура, Guardrails, Crescendo, кодировки-джейлбрейки, разведка, обратимость, OWASP ASI Top 10, отчёты 2026) -> [TOOLS-LLM-RAG.md](./TOOLS-LLM-RAG.md).
 
 ---
 

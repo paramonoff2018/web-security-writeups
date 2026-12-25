@@ -42,6 +42,10 @@
 
 **AppSec/web/API + LLM-security** + портфолио + первый субподряд. Остальное -> `_backlog`.
 
+**Ветка специализации (25.12.2026):** **Agentic AI & RAG Security** — безопасность корпоративных
+ИИ-агентов, RAG-систем и tool-calling (не «джейлбрейк бота», а кража данных из RAG, indirect
+prompt injection, агент с правами). База знаний — `../../TOOLS-LLM-RAG.md`, план — `05_LEARNING/SPEC-LLM-RAG.md`.
+
 ## Где что лежит
 
 > Workspace открыт как папка `_SPRINT` (корень для инструментов). Репо — на уровень выше.

@@ -28,6 +28,8 @@
 | `04_OUTREACH/` | чаты, шаблоны, контакты, лог | с недели 3, активно с 7 |
 | `05_LEARNING/` | прогресс лаб + заметки | фоном каждый день (1 ч) |
 | `05_LEARNING/BOOTCAMP-PLAN.md` | трек Standoff365: зачем, факты, рамки, график | при работе с Bootcamp |
+| `05_LEARNING/SPEC-LLM-RAG.md` | ветка специализации: RAG/агенты — план, площадки, монетизация | при планировании LLM-направления |
+| `../TOOLS-LLM-RAG.md` | playbook: RAG/агенты — защита, атаки, разведка, ASI Top 10 | перед LLM-задачей/статьёй |
 | `../bootcamp/QUICKSTART.md` | как подключиться к Bootcamp (2 мин) | в начале Bootcamp-сессии |
 | `../bootcamp/_session/current_progress.md` | летопись Bootcamp | в начале/конце Bootcamp-сессии |
 | `_backlog/IDEAS.md` | идеи вне фокуса | когда идея отвлекает — записать сюда |

@@ -12,6 +12,7 @@
 | Рабочие флаги, proxy, rate-limit, fallback через `crt.sh` (Timeweb) | [`timeweb/01-recon/TOOLS.md`](./timeweb/01-recon/TOOLS.md) |
 | Шаблоны отчётов / PoC / чек-листы | [`_shared/`](./_shared/) |
 | **LLM / AI-security: стек и методы** | [`TOOLS-LLM.md`](./TOOLS-LLM.md) |
+| **RAG и AI-агенты: безопасность (playbook)** | [`TOOLS-LLM-RAG.md`](./TOOLS-LLM-RAG.md) |
 
 **Типы инструментов:** 🌐 — веб-сервис (нужна регистрация, есть лимиты) · 💻 — локальная утилита (CLI/GUI).
 
