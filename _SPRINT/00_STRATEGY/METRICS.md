@@ -7,7 +7,7 @@
 | Неделя | Дата | Лаб PS (всего) | Машин HTB/Standoff | Разборов опубл. | Диалогов | Ответов в чатах | Артефакт недели |
 |---|---|---|---|---|---|---|---|
 | 1 | 14–20.12 | 17 | 0 | 0 | 0 | 0 | Репо-портфолио: ABOUT/OFFERS, REPORT_TEMPLATE+EXAMPLE, кейсы 01–02, PORTFOLIO+PITCH (черн.), план разбора #1 |
-| 2 | 21–27.12 | 20 | 0 | 0 (статья на модерации; вернулась с редактирования 22.12 → снова отправлена 23.12) | 0 | 0 | PDF-витрина (`pitch-alexander.pdf`, 4 стр.) + тарификация (`PRICING.md`) + LLM-стек (`TOOLS-LLM.md`) + разбор indirect prompt injection. **Бонус: запущен трек Bootcamp Standoff365** |
+| 2 | 21–27.12 | 20 | 0 | 0 (статья про кликджекинг отклонена: оформление-список; **новая статья Agentic AI & RAG security → на модерации 25.12**) | 0 | 0 | PDF-витрина (`pitch-alexander.pdf`, 4 стр.) + тарификация (`PRICING.md`) + LLM-стек (`TOOLS-LLM.md`) + разбор indirect prompt injection + **RAG/Agentic playbook (`TOOLS-LLM-RAG.md`) + ветка специализации (`SPEC-LLM-RAG.md`)**. **Бонус: трек Bootcamp Standoff365** |
 | 3 | 28.12–03.01 | | | | | | |
 | 4 | 04–10.01 | | | | | | |
 | 5 | | | | | | | |
