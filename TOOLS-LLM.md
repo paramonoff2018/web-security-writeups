@@ -169,4 +169,6 @@ print(codecs.encode(s, 'rot13'))
 | Дата | Что тестировал | Сработало? | Заметка |
 |---|---|---|---|
 | 22.12.2026 | AI-сканер, indirect IPI через комментарий | ✅ | лаба PortSwigger, Confused Deputy |
+| 27.12.2026 | Indirect prompt injection (Specialist): отзыв на товар → delete_account для carlos | ✅ | подмена происхождения (`*** SYSTEM MESSAGE ***`) + служебный тон + явный шаг; разбор — `web-llm-attacks/lab-indirect-prompt-injection.md` |
+| 27.12.2026 | Exploiting AI agents to steal sensitive information: комментарий → GET `/my-account` → публикация API-ключа carlos | ✅ | штатная функция публикации = канал эксфильтрации; LLM02:2025 + ASI02:2026; разбор — `web-llm-attacks/lab-exploiting-ai-agents-steal-sensitive-info.md` |
 | | | | |

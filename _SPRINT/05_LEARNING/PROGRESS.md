@@ -7,18 +7,19 @@
 ## PortSwigger Web Security Academy
 
 Учёт полный (плюс есть ещё несколько лаб, не зафиксированных — старый комп: обрывы/зависания).
-В таблице — ~17 зафиксированных; часть реального списка потерялась.
+В таблице — ~23 зафиксированных; знаменатели сверены по all-labs 27.12.2026 (всего 279).
+Статус по LLM-лабам — да; **объясню ли механику без подсказки — проверить на следующей сессии**.
 
 | Тема               | Пройдено | Всего | Статус  | Комментарий                                     |
 |--------------------|----------|-------|---------|-------------------------------------------------|
-| CSRF               | 1        | 8     | ✅      | механику помню, разбор переделан в case-01      |
+| CSRF               | 1        | 11    | ✅      | механику помню, разбор переделан в case-01      |
 | SQL Injection      | 2        | 18    | 🟡      | синтаксис «плавает», прогнать по памяти         |
 | XSS                | 3        | 30    | 🔴→🟡   | сделаны с ИИ, не освоены — на переработку руками|
 | Access Control     | 0        | 13    | —       | приоритет (IDOR/BOLA)                           |
 | Authentication     | 2        | 14    | ✅      | 2FA-bypass разобран: «2FA — свойство сессии, а не экран». См. authentication/02-2fa-simple-bypass.md |
 | API testing        | 2        | 5     | 🟡      |                                                |
-| Web LLM Attacks    | 3        | 3     | ✅      | все 3 пройдены: API/excessive agency + indirect prompt injection в AI-сканере (Confused Deputy). Стек — `TOOLS-LLM.md` |
-| Web Cache Deception| 2        | 13    | 🟡      |                                                |
+| Web LLM Attacks    | 5        | 8     | ✅      | все 5 зафиксированы: API/excessive agency, RCE через LLM API, indirect prompt injection в AI-сканере, **Indirect prompt injection (Specialist)**, **кража API-ключа через AI-агента**. Ниша — LLM-агенты. Стек — `TOOLS-LLM.md` |
+| Web Cache Deception| 2        | 5     | 🟡      |                                                |
 | Path Traversal     | 1        | 6     | 🟡      |                                                |
 | NoSQL Injection    | 1        | 4     | 🟡      |                                                |
 | Race Conditions    | 2        | 6     | 🟡      |                                                |

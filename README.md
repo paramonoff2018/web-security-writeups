@@ -10,22 +10,23 @@
 
 | Тема | Пройдено | Всего |
 |---|---|---|
-| [CSRF](./csrf/) | 1 | 8 |
+| [CSRF](./csrf/) | 1 | 11 |
 | [SQL Injection](./sqli/) | 2 | 18 |
-| [XSS](./xss/) | 2 | 30 |
+| [XSS](./xss/) | 3 | 30 |
 | [Access Control](./access-control/) | 0 | 13 |
-| [Authentication](./authentication/) | 1 | 14 |
+| [Authentication](./authentication/) | 2 | 14 |
 | [API testing](./api-testing/) | 2 | 5 |
-| [Web LLM Attacks](./web-llm-attacks/) | 2 | 3 |
-| [Web Cache Deception](./web-cache-deception/) | 2 | 13 |
+| [Web LLM Attacks](./web-llm-attacks/) | 5 | 8 |
+| [Web Cache Deception](./web-cache-deception/) | 2 | 5 |
 | [Path Traversal](./path-traversal/) | 1 | 6 |
 | [NoSQL Injection](./nosql-injection/) | 1 | 4 |
 | [Race Conditions](./race-conditions/) | 2 | 6 |
 | [XML External Entity (XXE)](./xxe/) | 1 | 9 |
+| [Clickjacking](./clickjacking/) | 1 | 5 |
 
-**Всего:** 17 / 129
+**Всего:** 23 / 279
 
-_Последнее решённое: XSS → Stored XSS в HTML-контексте без кодирования — комментарий сохраняется на сервере и выполняется при просмотре поста._
+_Знаменатели сверены по странице all-labs 27.12.2026. Последнее решённое: Web LLM → Indirect prompt injection (удаление `carlos` через отзыв) и Exploiting AI agents to steal sensitive information (эксфильтрация API-ключа `carlos`)._
 
 ### Real-World Bug Bounty
 
