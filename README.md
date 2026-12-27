@@ -35,7 +35,7 @@ _Последнее решённое: XSS → Stored XSS в HTML-контекс�
 | [MyReviews (Standoff365)](./myreviews/) — эталон | ноя–дек 2026 | 20+ шагов | 0 (API исчерпан) |
 | [Timeweb](./timeweb/) — архив | 2026 | — | — |
 | Flowwow (Standoff365) — приостановлена вендором 09.12.2026 | дек 2026 | подготовка (VPN) | 0 — гейт недоступен, `git tag flowwow-archive-20261209` |
-| [Standoff Bootcamp](./bootcamp/) | 2026 | в работе | площадка временно недоступна |
+| [Standoff Bootcamp](./bootcamp/) | дек 2026 | **6 задач: LFI, log poisoning → RCE, Arbitrary File Upload → RCE, SSRF, CVE-2021-42013, внешняя разведка** | **300 баллов · рейтинг 1191 (с ~2400) · порог закрытых программ пройден 27.12.2026** |
 
 ## Структура
 
