@@ -181,10 +181,17 @@
 ## День 1 — Пн 28.12 — Админ-хвост + Bootcamp с плацдармов (~2.5 ч)
 
 - [x] Ревью недели 2 + план недели 3 (этот блок) + METRICS + HANDOFF.
-- [ ] VPN поднять → **снести шелл на .238** (`assets/img/Profile_Uploaded/ptshell.php`) — правило стенда.
-- [ ] Bootcamp: **2–3 задачи** с плацдармов — [web-2-3] LPE .235 (RCE www-data уже есть),
-      [web-3-2] RCE .237 (чтение файлов уже есть), [web-1-1]/[web-9] WordPress .233/.234.
-      Лимит отчётов 3/сутки, интервал 60 мин (квота дня есть — вчера приняли 4).
+- [x] VPN поднять → **снести шелл на .238** (`assets/img/Profile_Uploaded/ptshell.php`) — правило стенда.
+      → проверено: оба пути `ptshell.php` отдают **404** (платформа откатила стенд сама). На .237 шелл
+      не заливался (payload inline через `data://`) — стенд чист.
+- [x] Bootcamp: **[web-3-2] RCE utils.edu.stf (.237) ЗАКРЫТА, +50** — SSRF `convert.php?url=` →
+      `gopher://127.0.0.1:9000` (FastCGI) → `PHP_ADMIN_VALUE=allow_url_include=1` +
+      `PHP_VALUE=auto_prepend_file=data://text/plain,<urlencoded php>` → `shell_exec("/home/rceflag")`.
+      Флаг `0bf39033-9c8f-4cda-9a91-d6b77eeb00d5`. Скрипты: `.ai-out/final237.py`, `probe5.py`.
+      **[web-2-3] LPE .235 — ЗАПАРКОВАНА** (CVE-2023-4911 подтверждён crash-тестом EX=139, но публичные
+      PoC заточены под Ubuntu/glibc 2.35; для Debian 12 glibc 2.36 нужна своя env-раскладка) →
+      `.ai-out/park-web-2-3.md`.
+      **Итог: 7 задач / 400 очков / место 909.** Лимит отчётов: осталось 1 из 3.
 - [ ] Запись сессии в `bootcamp/02-web/2026-12-28-*.md` + летопись; VPN снять; коммит + пуш.
 
 ## День 2 — Вт 29.12 — Bootcamp добор + ядро API (~2.5 ч)

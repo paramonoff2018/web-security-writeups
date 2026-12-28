@@ -88,12 +88,13 @@ prompt injection, агент с правами). База знаний — `../.
 - Kali-путь репо: `/home/kali/pentest-ai/web-security-writeups`.
 - Git: `https://github.com/paramonoff2018/web-security-writeups` (публичный).
 
-## Текущее состояние (обновлено 28.12.2026, вечер Пн недели 3)
+## Текущее состояние (обновлено 28.12.2026, ночь Пн недели 3)
 
 - **Неделя 1 — ЗАКРЫТА.** **Неделя 2 — ЗАКРЫТА (ревью 28.12).** Итоги — `MICRO-SPRINTS.md`,
   ревью — `00_STRATEGY/METRICS.md`.
 - **Неделя 3 (28.12–03.01) — идёт.** Фокус: Bootcamp-цепочки с плацдармов + ядро AppSec/API +
   первые ответы в чатах. План по дням — `MICRO-SPRINTS.md`.
+- **Bootcamp на 28.12 (ночь): 7 задач / 400 очков / место 909.** Порог 300 взят 27.12.
 - **Готово за неделю 2:** разбор #1 (clickjacking), **PDF-витрина** (`pitch-alexander.pdf`, 4 стр.
   + `01_PROFILE/PITCH.md` + `build_pitch.py`), тарификация (`04_OUTREACH/PRICING.md`),
   LLM-стек (`TOOLS-LLM.md`, `TOOLS-LLM-RAG.md`, `SPEC-LLM-RAG.md`), 2 разбора LLM-лаб.
@@ -118,12 +119,19 @@ prompt injection, агент с правами). База знаний — `../.
 - Сдача — **business risk** (не «уязвимость»), `enableRevert` 3/сутки.
 - Полигон недоступен 05:00–09:00 UTC+3.
 
-**✅ ПРОГРЕСС (27.12): порог 300 ПРОЙДЕН.**
+**✅ ПРОГРЕСС (28.12, ночь): 400 очков, 7 задач, место 909.**
 - 26.12: `web-3-1` (SSRF utils.edu.stf), `web-10` (CVE-2021-42013 calculator) → 100 очков.
 - 27.12: `web-2-1` (LFI www), `web-2-2` (LFI→RCE log poisoning www), `infra-1` (разведка),
   `web-4` (Arbitrary File Upload→RCE shop, EDB-50106) → +200.
-- **Итого: 6 задач, 300 очков, рейтинг 1191 (с ~2400).** Порог «закрытые программы» взят.
-- Летопись: `../../bootcamp/_session/current_progress.md`; разбор дня:
+- 28.12: `web-3-2` (RCE utils.edu.stf — SSRF `convert.php?url=` → gopher → PHP-FPM :9000 →
+  `PHP_ADMIN_VALUE=allow_url_include=1` + `PHP_VALUE=auto_prepend_file=data://text/plain,<urlencoded>`
+  → `shell_exec("/home/rceflag")`; флаг `0bf39033-9c8f-4cda-9a91-d6b77eeb00d5`) → +100.
+- **Итого: 7 задач, 400 очков, место 909** (было 1191 на 27.12, ~2400 на 26.12).
+- **Запарковано:** `[web-2-3]` LPE .235 — CVE-2023-4911 подтверждён (crash-тест EX=139), но публичные
+  PoC (leesh3288 / EDB-52479 / jarpex / blasty) заточены под Ubuntu glibc 2.35. Для Debian 12
+  (glibc 2.36-9+deb12u2, ld.so build-id `35b410ef6ccdab4a7edeb2fdf801b8b65e8d19cc`) нужна своя
+  env-раскладка. Полный разбор: `_SPRINT/.ai-out/park-web-2-3.md`.
+- Летопись: `../../bootcamp/_session/current_progress.md`; разборы дня:
   `../../bootcamp/02-web/2026-12-27-session-web21-22-infra1-web4.md`.
 
 **Стратегия трека (обновлено 27.12):**
@@ -145,16 +153,20 @@ bash bootcamp/vpn-down.sh      # снять в конце
 ```
 **Сделано 23.12:** настройки проверены, VPN поднят (tun0 `10.127.214.114/18`) и корректно снят.
 
-**Следующий шаг (28.12, вечер Пн):** VPN поднять → **снести шелл на .238**
-(`assets/img/Profile_Uploaded/ptshell.php`) → **2–3 задачи Bootcamp с уже стоящих плацдармов**:
-[web-2-3] LPE .235 (RCE www-data есть), [web-3-2] RCE .237 (чтение файлов есть),
-[web-1-1] / [web-9] WordPress .233/.234. Подсказки по заданиям — от Александра.
-Лимит отчётов 3/сутки, интервал 60 мин.
+**Следующий шаг (вечер 29.12, Вт):** VPN поднять → **1 задача Bootcamp** (лимит отчётов: осталось
+**1 из 3**). Кандидаты: [web-1-1] library .233 (WordPress + хинт CVE-2023-2068, есть в Metasploit),
+[web-9] wp.edu.stf .234 (WordPress, механика загрузки отработана на .238), [web-5] tokenizer .239
+(SQLi — тупик с JWT HS256, нужен хинт «где именно SQLi»), [web-6] smashmusic .241, [web-8] gallery .236.
+Затем — ядро AppSec/API (PortSwigger access control) и 2–3 ответа в чатах (D3–D4 недели).
+Перед уходом: VPN снять, коммит + пуш, флаги — только в `.ai-out/`.
 
-**Плацдармы на 28.12 (не переоткрывать!):** RCE `www-data` на .235 (log poisoning vsftpd) и на .238
-(upload, EDB-50106); чтение файлов на .237 (`convert.php`, `url=file://`); RCE `daemon` на .232:80
-(CVE-2021-42013) + root в контейнере .232:8080; полная карта домена (AXFR с .240).
-**Тупик:** [web-5] tokenizer — JWT HS256, секрет не найден (гипотезы в writeup 27.12).
+**Плацдармы на 28.12 (не переоткрывать!):** RCE `www-data` на .235 (log poisoning vsftpd, LFI
+`/api/read.php` + `vsftpd.log`) и на .238 (upload, EDB-50106); **чтение файлов на .237**
+(`convert.php`, `url=file://`) и **RCE через gopher→FPM** (скрипт `.ai-out/final237.py`); RCE `daemon`
+на .232:80 (CVE-2021-42013) + root в контейнере .232:8080; полная карта домена (AXFR с .240).
+**Тупик:** [web-5] tokenizer — JWT HS256, секрет не найден; **[web-2-3] LPE .235 — запаркована**
+(см. `.ai-out/park-web-2-3.md`).
+**Стенд чист:** шелл .238 → 404 (откачен платформой), на .237 шелл не заливался.
 
 **Режим в графике:** фоновая практика, приоритет **выше PortSwigger** (даёт рейтинг + среду):
 60–70% вечера — артефакт недели, 30–40% — **1 задача Bootcamp за вечер**. Не пошла >1.5 ч →
