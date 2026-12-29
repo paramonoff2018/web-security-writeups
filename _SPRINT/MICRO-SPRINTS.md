@@ -233,6 +233,11 @@
 - [ ] Хвосты: коммит + пуш; VPN снят; флаги/пароли не в git.
 
 > **Перенесённые пункты (не забыть):**
+> - [ ] **Свести ВСЕ тулзы в одну папку репо** (из всех источников: Windows, Kali, Git) —
+>       навести порядок, чтобы ценная информация не была раскидана (запрос 29.12). Разложить
+>       `TOOLS.md`, `TOOLS-LLM*.md`, `TOOLS-PERSISTENCE.md`, `TOOLS-NETWORK-AD.md` +
+>       `autoru/01-recon/TOOLS.md`, `myreviews/01-recon/TOOLS.md`, `_tools/` → одну структуру
+>       `TOOLS/` (по этапам: recon / web / network-AD / LLM / persistence). Кандидат: День 6 (Сб 02.01).
 > - [ ] Прогнать скрипты переговоров §9 `04_OUTREACH/PRICING.md` вслух (висит с 21.12).
 > - [ ] Ветка LLM/RAG: Ollama + Garak + мини-стенд RAG (перенос на неделю 4+, если Bootcamp держит темп).
 > - [ ] Ответ «Хакера» → ссылка в METRICS, HANDOFF, README, PITCH (`build_pitch.py` → пересобрать PDF).
