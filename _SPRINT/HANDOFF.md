@@ -88,13 +88,13 @@ prompt injection, агент с правами). База знаний — `../.
 - Kali-путь репо: `/home/kali/pentest-ai/web-security-writeups`.
 - Git: `https://github.com/paramonoff2018/web-security-writeups` (публичный).
 
-## Текущее состояние (обновлено 28.12.2026, ночь Пн недели 3)
+## Текущее состояние (обновлено 29.12.2026, Вт недели 3)
 
 - **Неделя 1 — ЗАКРЫТА.** **Неделя 2 — ЗАКРЫТА (ревью 28.12).** Итоги — `MICRO-SPRINTS.md`,
   ревью — `00_STRATEGY/METRICS.md`.
 - **Неделя 3 (28.12–03.01) — идёт.** Фокус: Bootcamp-цепочки с плацдармов + ядро AppSec/API +
   первые ответы в чатах. План по дням — `MICRO-SPRINTS.md`.
-- **Bootcamp на 28.12 (ночь): 7 задач / 400 очков / место 909.** Порог 300 взят 27.12.
+- **Bootcamp на 29.12: 8 задач / 450 очков** (28.12 было 7/400/место 909). Порог 300 взят 27.12.
 - **Готово за неделю 2:** разбор #1 (clickjacking), **PDF-витрина** (`pitch-alexander.pdf`, 4 стр.
   + `01_PROFILE/PITCH.md` + `build_pitch.py`), тарификация (`04_OUTREACH/PRICING.md`),
   LLM-стек (`TOOLS-LLM.md`, `TOOLS-LLM-RAG.md`, `SPEC-LLM-RAG.md`), 2 разбора LLM-лаб.
@@ -119,7 +119,14 @@ prompt injection, агент с правами). База знаний — `../.
 - Сдача — **business risk** (не «уязвимость»), `enableRevert` 3/сутки.
 - Полигон недоступен 05:00–09:00 UTC+3.
 
-**✅ ПРОГРЕСС (28.12, ночь): 400 очков, 7 задач, место 909.**
+**✅ ПРОГРЕСС (29.12): 450 очков, 8 задач.**
+- 28.12: `web-3-2` (RCE utils.edu.stf — SSRF→gopher→PHP-FPM; флаг `0bf39033-...`).
+- 29.12: `web-6` (RCE smashmusic.edu.stf .241 — слабый JWT-секрет `hetfield_` (rockyou) →
+  форж токена `name=admin` → `/secret/` (листинг) → `uploadMusic.php` обход фильтра
+  (Content-Type `audio/mpeg` + расширения `.phtml/.phar/...`) → RCE www-data → `/home/rceflag`).
+  Флаг — в `_SPRINT/.ai-out/flags-new.txt` (не в git). Writeup:
+  `bootcamp/02-web/2026-12-29-session-web6-smashmusic-rce.md`.
+- **[web-1-1] library .233 — ОТЛОЖЕНО:** порт 80 закрыт (только ssh:22), сервис лёг 29.12.
 - 26.12: `web-3-1` (SSRF utils.edu.stf), `web-10` (CVE-2021-42013 calculator) → 100 очков.
 - 27.12: `web-2-1` (LFI www), `web-2-2` (LFI→RCE log poisoning www), `infra-1` (разведка),
   `web-4` (Arbitrary File Upload→RCE shop, EDB-50106) → +200.
@@ -153,12 +160,11 @@ bash bootcamp/vpn-down.sh      # снять в конце
 ```
 **Сделано 23.12:** настройки проверены, VPN поднят (tun0 `10.127.214.114/18`) и корректно снят.
 
-**Следующий шаг (вечер 29.12, Вт):** VPN поднять → **1 задача Bootcamp** (лимит отчётов: осталось
-**1 из 3**). Кандидаты: [web-1-1] library .233 (WordPress + хинт CVE-2023-2068, есть в Metasploit),
-[web-9] wp.edu.stf .234 (WordPress, механика загрузки отработана на .238), [web-5] tokenizer .239
-(SQLi — тупик с JWT HS256, нужен хинт «где именно SQLi»), [web-6] smashmusic .241, [web-8] gallery .236.
-Затем — ядро AppSec/API (PortSwigger access control) и 2–3 ответа в чатах (D3–D4 недели).
-Перед уходом: VPN снять, коммит + пуш, флаги — только в `.ai-out/`.
+**Следующий шаг (вечер 30.12, Ср):** Bootcamp добор (VPN поднять → 1 задача, лимит отчётов
+смотреть на платформе). Кандидаты: [web-8] gallery .236 (phar-десериализация), [web-9] wp .234
+(Docker escape: WP-плагин→PostgreSQL→suid→breakout), [web-7] test-webserver .242, [web-5] tokenizer.
+[web-1-1] library .233 — вернуться, когда порт 80 поднимется. Затем — PortSwigger access control
+(2 лабы) + 2 ответа в чатах. Перед уходом: VPN снять, коммит + пуш; флаги — только в `.ai-out/`.
 
 **Плацдармы на 28.12 (не переоткрывать!):** RCE `www-data` на .235 (log poisoning vsftpd, LFI
 `/api/read.php` + `vsftpd.log`) и на .238 (upload, EDB-50106); **чтение файлов на .237**

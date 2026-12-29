@@ -210,3 +210,34 @@ Go-«симулятор мощности АЭС» на `.232:8080`: загруз
 | ~12:10 | [web-4] shop .238: EDB-50106, ExChangePicture.php upload → RCE → флаг ✅ +50 |
 | ~13:00 | сдано 3 отчёта (лимит дня), web-4 принят утром 28.12 |
 | итог | 300 баллов / 6 задач / рейтинг 1191 — порог пройден |
+
+---
+
+## 29.12.2026 (Вт) — [web-6] RCE smashmusic.edu.stf (.241)
+
+**VPN:** поднят 13:40 (`tun0 10.127.214.114/18`), маршруты `10.124.0.0/16` ок.
+
+**Задача:** [web-6] RCE на `smashmusic.edu.stf` (10.124.1.241) через Unrestricted File Upload.
+
+**Ход:**
+1. Разведка: лендинг «SmashMusic», JS `js/login_demo_userpanel.js` → `POST /core/demo_login.php`
+   возвращает **JWT** (HS256), кладётся в cookie `jwt`, редирект `/userPanel.php`.
+2. **Брутфорс JWT-секрета** (`hashcat -m 16500`, rockyou) → **`hetfield_`**.
+3. **Фо́рж токена** `name=admin` тем же секретом → доступ к `/secret/secretPanel.php`
+   и `/secret/uploadMusic.php` (в `/secret/` открыт **directory listing**).
+4. **Обход фильтра загрузки**: Content-Type части → `audio/mpeg`; перебор расширений.
+   Прошли `.phtml/.php5/.php3/.php7/.pht/.phar/.php.` → `uploads/<name>`.
+   Apache исполняет `.phtml` и `.phar` как PHP → **RCE `uid=33(www-data)`**.
+5. `?c=/home/rceflag` → **флаг получен** (SUID `rceflag`). Флаг — только в `.ai-out/flags-new.txt`.
+
+**Итог:** [web-6] **засчитан, +50**. Накопленно: **8 задач / 450 очков**.
+
+**Уборка:** залитые шеллы `uploads/s_*` → 404 (стенд откатился). Стенд чист.
+
+**Артефакты (`.ai-out/`):** `jwt241.py`, `hc241.pot`, `forge241.py`,
+`upload241.sh`, `upload241_bypass.sh`, `cleanup241.py`, `flags-new.txt`.
+Writeup: `bootcamp/02-web/2026-12-29-session-web6-smashmusic-rce.md`.
+
+**Отложено:** [web-1-1] library (.233) — порт 80 закрыт (только ssh), сервис лёг.
+
+**Следующий шаг:** PortSwigger access control (2 лабы) + NOTES; 2 ответа в чатах (D3–D4).

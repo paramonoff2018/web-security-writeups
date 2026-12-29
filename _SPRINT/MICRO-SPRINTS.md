@@ -196,8 +196,7 @@
 
 ## День 2 — Вт 29.12 — Bootcamp добор + ядро API (~2.5 ч)
 
-- [ ] 1 задача Bootcamp: добор по подсказкам ([web-6] smashmusic / [web-7] test-webserver /
-      [web-8] gallery / [web-5] tokenizer — если подсказка снимет тупик с JWT).
+- [x] 1 задача Bootcamp: добор по подсказкам ([web-6] smashmusic .241 — JWT `hetfield_`→форж admin→upload `.phtml`→RCE ✅ **+50**, флаг в `.ai-out/`). [web-1-1] library .233 — порт 80 закрыт (сервис лёг), отложено.
 - [ ] PortSwigger: **Access control** — 2 лабы (0/13 — самый узкий слот, фокус недели).
 - [ ] `05_LEARNING/NOTES.md`: 5 строк «что понял про IDOR / обход контроля доступа».
 
