@@ -187,7 +187,7 @@
 - [x] Bootcamp: **[web-3-2] RCE utils.edu.stf (.237) ЗАКРЫТА, +50** — SSRF `convert.php?url=` →
       `gopher://127.0.0.1:9000` (FastCGI) → `PHP_ADMIN_VALUE=allow_url_include=1` +
       `PHP_VALUE=auto_prepend_file=data://text/plain,<urlencoded php>` → `shell_exec("/home/rceflag")`.
-      Флаг `0bf39033-9c8f-4cda-9a91-d6b77eeb00d5`. Скрипты: `.ai-out/final237.py`, `probe5.py`.
+      Флаг в `.ai-out/flags-new.txt` (не в git). Скрипты: `.ai-out/final237.py`, `probe5.py`.
       **[web-2-3] LPE .235 — ЗАПАРКОВАНА** (CVE-2023-4911 подтверждён crash-тестом EX=139, но публичные
       PoC заточены под Ubuntu/glibc 2.35; для Debian 12 glibc 2.36 нужна своя env-раскладка) →
       `.ai-out/park-web-2-3.md`.

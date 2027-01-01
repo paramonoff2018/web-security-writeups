@@ -128,7 +128,7 @@ prompt injection, агент с правами). База знаний — `../.
   метадаты `ImageSorting` → `__destruct()` → `usort($ImageArr, $SortFunc)` с `$SortFunc="system"`
   → RCE `www-data` → `/home/rceflag`). Writeup:
   `bootcamp/02-web/2027-01-01-session-web8-gallery-phar-rce.md`. Флаг — в `.ai-out/flags-new.txt`.
-- 28.12: `web-3-2` (RCE utils.edu.stf — SSRF→gopher→PHP-FPM; флаг `0bf39033-...`).
+- 28.12: `web-3-2` (RCE utils.edu.stf — SSRF→gopher→PHP-FPM; флаг в `.ai-out/flags-new.txt`).
 - 29.12: `web-6` (RCE smashmusic.edu.stf .241 — слабый JWT-секрет `hetfield_` (rockyou) →
   форж токена `name=admin` → `/secret/` (листинг) → `uploadMusic.php` обход фильтра
   (Content-Type `audio/mpeg` + расширения `.phtml/.phar/...`) → RCE www-data → `/home/rceflag`).
@@ -140,7 +140,7 @@ prompt injection, агент с правами). База знаний — `../.
   `web-4` (Arbitrary File Upload→RCE shop, EDB-50106) → +200.
 - 28.12: `web-3-2` (RCE utils.edu.stf — SSRF `convert.php?url=` → gopher → PHP-FPM :9000 →
   `PHP_ADMIN_VALUE=allow_url_include=1` + `PHP_VALUE=auto_prepend_file=data://text/plain,<urlencoded>`
-  → `shell_exec("/home/rceflag")`; флаг `0bf39033-9c8f-4cda-9a91-d6b77eeb00d5`) → +50.
+  → `shell_exec("/home/rceflag")`; флаг `<см. _SPRINT/.ai-out/flags-new.txt>`) → +50.
 - **Итого: 10 задач, 500 очков, место 909** (было 1191 на 27.12, ~2400 на 26.12).
 - **Запарковано:** `[web-2-3]` LPE .235 — CVE-2023-4911 подтверждён (crash-тест EX=139), но публичные
   PoC (leesh3288 / EDB-52479 / jarpex / blasty) заточены под Ubuntu glibc 2.35. Для Debian 12
