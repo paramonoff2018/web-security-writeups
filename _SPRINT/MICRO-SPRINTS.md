@@ -219,9 +219,15 @@
 ## День 5 — Пт 01.01 — выходной (0–1 ч)
 
 - [x] Организационное: **зарегистрирован на турнир Standoff 8 января** (Hackbase + Портал CyberED +
-      Telegram-анонсы). Кабинет Портала открыт: программа «Атакующий, январь 2027», `RAJ27`,
+      Telegram-группа CyberED). Кабинет Портала открыт: программа «Атакующий, январь 2027», `RAJ27`,
       обязательных 0/5. План подготовки — `05_LEARNING/TOURNAMENT-2027-01-08.md`.
-- [x] Сверены цифры Bootcamp: **9 задач / 450 очков** (9 × 50) — HANDOFF, METRICS, летопись.
+- [x] Сверены цифры Bootcamp: 9 задач / 450 очков на 29.12 (9 × 50) — HANDOFF, METRICS, летопись.
+- [x] **Bootcamp [web-8] RCE gallery.edu.stf (.236) ЗАКРЫТА, +50** — phar-десериализация:
+      `imageURL=file://` в `copy()` → чтение `classes.php`; `md5_file('phar://...')` →
+      десериализация `ImageSorting` → `__destruct()` → `usort($ImageArr, "system")` → RCE `www-data`
+      → `/home/rceflag`. Флаг в `.ai-out/flags-new.txt`. Writeup:
+      `bootcamp/02-web/2027-01-01-session-web8-gallery-phar-rce.md`. **Итог: 10 задач / 500 очков.**
+      Стенд убран (самоудаляющийся phar, все `.txt` удалены, `getImageList` в исходном виде).
 - [ ] По желанию — только чтение: `TOOLS-LLM-RAG.md` / `SPEC-LLM-RAG.md`, без практики.
 
 ## День 6 — Сб 02.01 — большой блок (~4–5 ч)

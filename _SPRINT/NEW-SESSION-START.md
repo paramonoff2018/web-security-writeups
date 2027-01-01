@@ -21,10 +21,11 @@
 
 ## 2. ГДЕ МЫ (на 01.01.2027, Пт недели 3)
 
-- **Bootcamp Standoff365: 9 задач / 450 очков / место 909** (9 × 50; порог 300 взят 27.12).
+- **Bootcamp Standoff365: 10 задач / 500 очков / место 909** (10 × 50; порог 300 взят 27.12).
   Закрыто: web-3-1 (SSRF .237), web-10 (CVE-2021-42013 .232), web-2-1 (LFI .235),
   web-2-2 (LFI→RCE log poisoning .235), infra-1, web-4 (upload→RCE .238), infra-3 (VPN конфиг),
-  web-3-2 (RCE .237 — SSRF gopher→PHP-FPM), web-6 (RCE .241 — JWT `hetfield_` → форж admin → upload `.phtml`).
+  web-3-2 (RCE .237 — SSRF gopher→PHP-FPM), web-6 (RCE .241 — JWT `hetfield_` → форж admin → upload `.phtml`),
+  **web-8 (RCE .236 — phar-десериализация → `usort(...,"system")`, 01.01)**.
 - **⚠️ ГОТОВИМ ПЛАТФОРМУ И К СОРЕВНОВАНИЮ (с 01.01.2027):**
   - **Турнир Standoff — 8 января 2027 (пт)**, на Hackbase. Зарегистрирован в 3 местах (01.01):
     Hackbase + Портал CyberED (кабинет «Атакующий, январь 2027», логин `RAJ27`, обязательных 0/5)
@@ -49,6 +50,7 @@
 
 | Хост | Что есть | Как |
 |---|---|---|
+| .236 gallery | RCE www-data (phar-десериализация) | `ajax.php` `action=uploadImage`; `imageURL=file://` — чтение файлов; `imageURL=phar:///var/www/html/images/<f>.txt` — триггер; `.ai-out/g236_build_phar.php` + `.ai-out/g236_s3.sh` |
 | .235 www | RCE www-data (log poisoning) | LFI `/api/read.php?file=...&ci=<cmd>` + vsftpd log; `_SPRINT/.ai-out/r.sh "cmd"` |
 | .238 shop | RCE через upload (EDB-50106) | `ExChangePicture.php` → `assets/img/Profile_Uploaded/`; **шелл откачен (404)** |
 | .237 utils | file-read + RCE | `convert.php` SSRF `url=file://`; gopher→PHP-FPM:9000; `_SPRINT/.ai-out/final237.py` |

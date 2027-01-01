@@ -94,7 +94,7 @@ prompt injection, агент с правами). База знаний — `../.
   ревью — `00_STRATEGY/METRICS.md`.
 - **Неделя 3 (28.12–03.01) — идёт.** Фокус: Bootcamp-цепочки с плацдармов + ядро AppSec/API +
   первые ответы в чатах. План по дням — `MICRO-SPRINTS.md`.
-- **Bootcamp на 29.12: 9 задач / 450 очков** (9 × 50). Порог 300 взят 27.12.
+- **Bootcamp на 01.01.2027: 10 задач / 500 очков** (9 × 50 до 01.01 + web-8). Порог 300 взят 27.12.
 - **Готово за неделю 2:** разбор #1 (clickjacking), **PDF-витрина** (`pitch-alexander.pdf`, 4 стр.
   + `01_PROFILE/PITCH.md` + `build_pitch.py`), тарификация (`04_OUTREACH/PRICING.md`),
   LLM-стек (`TOOLS-LLM.md`, `TOOLS-LLM-RAG.md`, `SPEC-LLM-RAG.md`), 2 разбора LLM-лаб.
@@ -121,8 +121,13 @@ prompt injection, агент с правами). База знаний — `../.
 - Сдача — **business risk** (не «уязвимость»), `enableRevert` 3/сутки.
 - Полигон недоступен 05:00–09:00 UTC+3.
 
-**✅ ПРОГРЕСС (29.12): 450 очков, 9 задач** (9 × 50 = 450).
-Закрыто: web-3-1, web-10, web-2-1, web-2-2, infra-1, web-4, infra-3, web-3-2, web-6.
+**✅ ПРОГРЕСС (01.01.2027): 500 очков, 10 задач** (10 × 50 = 500).
+Закрыто: web-3-1, web-10, web-2-1, web-2-2, infra-1, web-4, infra-3, web-3-2, web-6, **web-8**.
+- 01.01: `web-8` (RCE gallery.edu.stf .236 — **phar-десериализация**: `imageURL=file://` в `copy()`
+  → чтение `classes.php`; `md5_file('phar://...')` в `UploadImageByURL::upload()` → десериализация
+  метадаты `ImageSorting` → `__destruct()` → `usort($ImageArr, $SortFunc)` с `$SortFunc="system"`
+  → RCE `www-data` → `/home/rceflag`). Writeup:
+  `bootcamp/02-web/2027-01-01-session-web8-gallery-phar-rce.md`. Флаг — в `.ai-out/flags-new.txt`.
 - 28.12: `web-3-2` (RCE utils.edu.stf — SSRF→gopher→PHP-FPM; флаг `0bf39033-...`).
 - 29.12: `web-6` (RCE smashmusic.edu.stf .241 — слабый JWT-секрет `hetfield_` (rockyou) →
   форж токена `name=admin` → `/secret/` (листинг) → `uploadMusic.php` обход фильтра
@@ -136,7 +141,7 @@ prompt injection, агент с правами). База знаний — `../.
 - 28.12: `web-3-2` (RCE utils.edu.stf — SSRF `convert.php?url=` → gopher → PHP-FPM :9000 →
   `PHP_ADMIN_VALUE=allow_url_include=1` + `PHP_VALUE=auto_prepend_file=data://text/plain,<urlencoded>`
   → `shell_exec("/home/rceflag")`; флаг `0bf39033-9c8f-4cda-9a91-d6b77eeb00d5`) → +50.
-- **Итого: 9 задач, 450 очков, место 909** (было 1191 на 27.12, ~2400 на 26.12).
+- **Итого: 10 задач, 500 очков, место 909** (было 1191 на 27.12, ~2400 на 26.12).
 - **Запарковано:** `[web-2-3]` LPE .235 — CVE-2023-4911 подтверждён (crash-тест EX=139), но публичные
   PoC (leesh3288 / EDB-52479 / jarpex / blasty) заточены под Ubuntu glibc 2.35. Для Debian 12
   (glibc 2.36-9+deb12u2, ld.so build-id `35b410ef6ccdab4a7edeb2fdf801b8b65e8d19cc`) нужна своя
@@ -163,13 +168,16 @@ bash bootcamp/vpn-down.sh      # снять в конце
 ```
 **Сделано 23.12:** настройки проверены, VPN поднят (tun0 `10.127.214.114/18`) и корректно снят.
 
-**Следующий шаг (вечер 01.01.2027, Пт недели 3 — короткий день):** VPN поднять → 1 задача
-Bootcamp. Кандидаты: **[web-8] gallery .236** (phar-десериализация — свежий вектор, не повторяет
-пройденное), [web-9] wp .234 (Docker escape), [web-7] .242, [web-5] tokenizer .239.
-[web-1-1] library .233 — когда поднимется порт 80. Затем — PortSwigger access control (2 лабы)
-+ 2 ответа в чатах. Перед уходом: VPN снять, коммит + пуш; флаги — только в `.ai-out/`.
+**Следующий шаг (вечер 02.01.2027, Сб недели 3):** VPN поднять → 1–2 задачи Bootcamp.
+Кандидаты: **[web-9] wp .234** (Docker escape), [web-7] .242, [web-5] tokenizer .239,
+[web-1-1] library .233 (когда поднимется порт 80); [web-2-3] LPE .235 — запаркована.
+Затем — PortSwigger access control (2 лабы) + 2 ответа в чатах; сверху — модуль №2 Портала
+(регламент турнира 8 января) и сведение `TOOLS/`. Перед уходом: VPN снять, коммит + пуш;
+флаги — только в `.ai-out/`.
 
-**Плацдармы на 28.12 (не переоткрывать!):** RCE `www-data` на .235 (log poisoning vsftpd, LFI
+**Плацдармы на 01.01.2027 (не переоткрывать!):** **RCE `www-data` на .236** (phar-десериализация:
+`ajax.php` `action=uploadImage`, `imageURL=file://` даёт чтение файлов; `phar://` в `imageURL` →
+десериализация; скрипты `.ai-out/g236_build_phar.php` + `.ai-out/g236_s3.sh`); RCE `www-data` на .235 (log poisoning vsftpd, LFI
 `/api/read.php` + `vsftpd.log`) и на .238 (upload, EDB-50106); **чтение файлов на .237**
 (`convert.php`, `url=file://`) и **RCE через gopher→FPM** (скрипт `.ai-out/final237.py`); RCE `daemon`
 на .232:80 (CVE-2021-42013) + root в контейнере .232:8080; полная карта домена (AXFR с .240).

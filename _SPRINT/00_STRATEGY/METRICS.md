@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|---|---|
 | 1 | 14–20.12 | 17 | 0 | 0 | 0 | 0 | Репо-портфолио: ABOUT/OFFERS, REPORT_TEMPLATE+EXAMPLE, кейсы 01–02, PORTFOLIO+PITCH (черн.), план разбора #1 |
 | 2 | 21–27.12 | 23 | **6 (Bootcamp: 300 очков, рейтинг 1191)** | 0 (статья про кликджекинг отклонена: оформление-список; **новая статья Agentic AI & RAG security → на модерации 25.12**) | 0 | 0 | PDF-витрина (`pitch-alexander.pdf`, 4 стр.) + тарификация (`PRICING.md`) + LLM-стек (`TOOLS-LLM.md`) + разбор indirect prompt injection + **два разбора лаб (Indirect prompt injection / Specialist, кража API-ключа через агента)** + **RAG/Agentic playbook (`TOOLS-LLM-RAG.md`) + ветка специализации (`SPEC-LLM-RAG.md`)**. **Бонус: трек Bootcamp Standoff365** |
-| 3 | 28.12–03.01 | | **9 задач / 450 очков** | | | | **[web-3-2] RCE utils.edu.stf — SSRF gopher→PHP-FPM** (28.12); **[web-6] RCE smashmusic.edu.stf — слабый JWT `hetfield_` → форж admin → upload `.phtml`** (29.12) |
+| 3 | 28.12–03.01 | | **10 задач / 500 очков** | | | | **[web-3-2] RCE utils.edu.stf — SSRF gopher→PHP-FPM** (28.12); **[web-6] RCE smashmusic.edu.stf — слабый JWT `hetfield_` → форж admin → upload `.phtml`** (29.12); **[web-8] RCE gallery.edu.stf — phar-десериализация (`md5_file` по `phar://`) → `ImageSorting::__destruct` → `usort(...,"system")`** (01.01) |
 | 4 | 04–10.01 | | | | | | |
 | 5 | | | | | | | |
 | 6 | | | | | | | |
@@ -23,9 +23,9 @@
 
 | Метрика | Цель | Факт |
 |---|---|---|
-| Рейтинг (business risk points) | **≥ 300** (≈4 задачи) | **450 (29.12)**, было 400 (28.12) |
-| Задач решено | 31 (2800 очков — потолок) | **9** (26.12: 2; 27.12: 4; 28.12: web-3-2; 29.12: web-6; +infra-3) |
-| Находок → `bootcamp/0N-*` | 1 на задачу | **9** (writeups 26.12×3, 27.12×1, 28.12×1 web-3-2, 29.12×1 web-6, +infra-3) |
+| Рейтинг (business risk points) | **≥ 300** (≈4 задачи) | **500 (01.01)**, было 450 (29.12) |
+| Задач решено | 31 (2800 очков — потолок) | **10** (26.12: 2; 27.12: 4; 28.12: web-3-2; 29.12: web-6; 01.01: web-8; +infra-3) |
+| Находок → `bootcamp/0N-*` | 1 на задачу | **10** (writeups 26.12×3, 27.12×1, 28.12×1 web-3-2, 29.12×1 web-6, 01.01×1 web-8, +infra-3) |
 | Кейсов из Bootcamp → `03_CASES/` | 2+ | 0 (кандидаты: log poisoning .235, upload→RCE .238, gopher→FPM .237, JWT→upload .241) |
 | Место в соло-лидерборде | топ-25 (бейдж/мерч) | **909** (28.12; было 1191 на 27.12, ~2400 на 26.12) |
 

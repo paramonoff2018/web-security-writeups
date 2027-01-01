@@ -54,4 +54,18 @@
   `anonymous` / `pending_2fa` / `full`, проверка `full` на каждом защищённом роуте (на сервере).
   Корень один и тот же у: смены email/пароля без 2FA, обхода через OAuth/reset-password,
   «remember me» после включения 2FA, повторного использования backup-кодов/replay кода.
+- 2027-01-01 — **PHAR-десериализация без `unserialize()` (gallery .236, Bootcamp web-8)**:
+  любая файловая функция PHP (`md5_file`, `copy`, `file_exists`, `filesize`, `getimagesize`)
+  по URL-схеме **`phar://`** десериализует метадату архива. Значит «десериализация» может быть
+  там, где в коде нет слова unserialize. Гаджет ищем по `__destruct`/`__wakeup`: класс
+  `ImageSorting` имел `$ImageArr`/`$SortFunc` → `usort($ImageArr, $SortFunc)`; при
+  `$SortFunc="system"` и `$ImageArr=[$cmd,$cmd]` команда выполняется (warning про `$result_code`
+  by-ref не мешает). Сборка: `php -d phar.readonly=0`, `setMetadata($obj)`, залить как `.txt`,
+  триггер `imageURL=phar:///var/www/html/images/<file>.txt`.
+  Первый шаг — LFI: `copy()`/`md5_file()` без белого списка схем → `imageURL=file:///etc/passwd`
+  копируется в `images/<hash>.txt` и читается (так читаем исходники).
+  Фикс: белый список схем (запрет `file://`, `phar://`, `data://`), никаких имён функций из объекта
+  (только `match`/белый список), деструктор без побочных эффектов, `phar.readonly=1`,
+  `open_basedir`, запрет исполнения PHP в `images/`.
+  Уборка: **самоудаляющийся phar** (`find ... -newermt <дата> -delete` в метадате) — чистит и себя.
 - YYYY-MM-DD — ...

@@ -241,3 +241,47 @@ Writeup: `bootcamp/02-web/2026-12-29-session-web6-smashmusic-rce.md`.
 **Отложено:** [web-1-1] library (.233) — порт 80 закрыт (только ssh), сервис лёг.
 
 **Следующий шаг:** PortSwigger access control (2 лабы) + NOTES; 2 ответа в чатах (D3–D4).
+
+---
+
+## 01.01.2027 (Пт) — [web-8] RCE gallery.edu.stf (.236) — phar-десериализация
+
+**VPN:** поднят 12:15 (`tun0 10.127.214.114/18`), маршруты `10.124.0.0/16` ок.
+
+**Задача:** [web-8] RCE на `gallery.edu.stf` (10.124.1.236), низкая сложность, до 50 баллов.
+Подсказки (3 шт.) прямо указали цепочку: `copy()` без фильтрации → чтение файлов;
+`ImageSorting::__destruct` → `usort($ImageArr, $SortFunc)`; phar + `$SortFunc=system`.
+
+**Ход:**
+1. Разведка: `GET /` → форма загрузки картинок **файлом или по URL** (`ajax.php`, `action=uploadImage`);
+   `action=getImageList` → JSON `[[file, mtime], ...]`. Apache 2.4.29 (Ubuntu 18.04).
+2. **LFI через `copy()`**: `POST ajax.php action=uploadImage imageURL=file:///etc/passwd`
+   → файл скопирован в `/images/946d1d5e...txt` и читается. Так же прочитаны
+   `/var/www/html/ajax.php` и `/var/www/html/classes.php`.
+3. **Точка десериализации — `md5_file($this->ImageUrl)`** в `UploadImageByURL::upload()`:
+   для не-картинок путь идёт в `md5_file()`, а `phar://`-URL на файловой операции
+   **десериализует метадату phar**.
+4. **Гаджет — `ImageSorting::__destruct()`**: `usort($ImageArr, $SortFunc)`.
+   При `$SortFunc = "system"` и `$ImageArr = [$cmd, $cmd]` выполняется команда
+   (warning про `$result_code` by ref не мешает — проверено локально на PHP 8.4).
+5. **Сборка phar** (`phar.readonly=0`): `setMetadata(new ImageSorting(ImageArr=[cmd,cmd], SortFunc="system"))`.
+6. **Заливка** phar как `.txt` через `$_FILES` → `/images/f940c252bcd61626.txt`.
+7. **Триггер:** `imageURL=phar:///var/www/html/images/f940c252bcd61626.txt`
+   → RCE `uid=33(www-data)` → `/home/rceflag` (SUID root) → **флаг получен**.
+
+**Итог:** [web-8] **засчитан, +50**. Накопленно: **10 задач / 500 очков**.
+
+**Уборка:** залитые `.txt` удалены самоудаляющимся phar'ом (`find ... -newermt '2027-01-01' -delete`),
+проверено: последний cleaner → **404**, `getImageList` в исходном виде (9 картинок). Стенд чист.
+
+**Артефакты (`.ai-out/`):** `hints236.sh` / `hint236.txt`, `g236_s1.sh`, `g236_s2.sh`,
+`g236_build_phar.php`, `g236_s3.sh`, `g236_test_usort.php`, `g236_cleanup*.sh`,
+`flags-new.txt`. Writeup: `bootcamp/02-web/2027-01-01-session-web8-gallery-phar-rce.md`.
+
+**Урок:** файловая операция (`md5_file`, `copy`, `file_exists`) над `phar://` — это десериализация,
+даже если в коде слова «unserialize» нет. Ищем класс с `__destruct`/`__wakeup`, чьи свойства
+попадают в опасный вызов (`usort`, `call_user_func`, `include`).
+
+**Следующий шаг:** [web-9] wp .234 (Docker escape) или [web-7] .242 / [web-5] tokenizer .239;
+затем PortSwigger access control (2 лабы) + 2 ответа в чатах; сверху — модуль №2 Портала
+(регламент турнира 8 января) и сведение `TOOLS/`.
