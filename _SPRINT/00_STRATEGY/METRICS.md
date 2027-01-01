@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|---|---|
 | 1 | 14–20.12 | 17 | 0 | 0 | 0 | 0 | Репо-портфолио: ABOUT/OFFERS, REPORT_TEMPLATE+EXAMPLE, кейсы 01–02, PORTFOLIO+PITCH (черн.), план разбора #1 |
 | 2 | 21–27.12 | 23 | **6 (Bootcamp: 300 очков, рейтинг 1191)** | 0 (статья про кликджекинг отклонена: оформление-список; **новая статья Agentic AI & RAG security → на модерации 25.12**) | 0 | 0 | PDF-витрина (`pitch-alexander.pdf`, 4 стр.) + тарификация (`PRICING.md`) + LLM-стек (`TOOLS-LLM.md`) + разбор indirect prompt injection + **два разбора лаб (Indirect prompt injection / Specialist, кража API-ключа через агента)** + **RAG/Agentic playbook (`TOOLS-LLM-RAG.md`) + ветка специализации (`SPEC-LLM-RAG.md`)**. **Бонус: трек Bootcamp Standoff365** |
-| 3 | 28.12–03.01 | | **10 задач / 500 очков** | | | | **[web-3-2] RCE utils.edu.stf — SSRF gopher→PHP-FPM** (28.12); **[web-6] RCE smashmusic.edu.stf — слабый JWT `hetfield_` → форж admin → upload `.phtml`** (29.12); **[web-8] RCE gallery.edu.stf — phar-десериализация (`md5_file` по `phar://`) → `ImageSorting::__destruct` → `usort(...,"system")`** (01.01) |
+| 3 | 28.12–03.01 | | **10 задач / 500 очков** | | 0 | **5 площадок** (31.12: Standoff365, CyberED, Bi.Zone, Codeby, YAH-канал — реакции есть) | **[web-3-2] RCE utils.edu.stf — SSRF gopher→PHP-FPM** (28.12); **[web-6] RCE smashmusic.edu.stf — слабый JWT `hetfield_` → форж admin → upload `.phtml`** (29.12); **[web-8] RCE gallery.edu.stf — phar-десериализация (`md5_file` по `phar://`) → `ImageSorting::__destruct` → `usort(...,"system")`** (01.01) |
 | 4 | 04–10.01 | | | | | | |
 | 5 | | | | | | | |
 | 6 | | | | | | | |
